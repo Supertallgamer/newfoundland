@@ -52,6 +52,7 @@ const ADMIN_DOOR_CODE =
   process.env.ADMIN_PASSWORD?.trim() ||
   "";
 const FORCE = process.env.FORCE === "1" || process.env.FORCE === "true";
+const SKIP_SYNC = process.env.SKIP_SYNC === "1" || process.env.SKIP_SYNC === "true";
 
 function log(...args) {
   console.log(new Date().toISOString(), ...args);
@@ -127,6 +128,24 @@ async function pushToken(cookieHeader, token) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(`Push failed (${res.status}): ${body.error || ""}`);
+  }
+  return body;
+}
+
+/** One-shot live refresh — seconds of host CPU, not a polling loop. */
+async function syncParlamentum(cookieHeader) {
+  const res = await fetch(`${SITE_URL}/api/admin/sync-parlamentum`, {
+    method: "POST",
+    headers: {
+      Cookie: cookieHeader,
+      "Sec-Fetch-Site": "same-origin",
+    },
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      `Sync failed (${res.status}): ${body.error || JSON.stringify(body)}`,
+    );
   }
   return body;
 }
@@ -299,12 +318,13 @@ async function updateVercelEnv(token) {
 }
 
 async function main() {
-  log(`site=${SITE_URL} cdp=${CDP_URL} force=${FORCE}`);
+  log(`site=${SITE_URL} cdp=${CDP_URL} force=${FORCE} skipSync=${SKIP_SYNC}`);
 
   const cookie = await adminLogin();
   log("Admin session ok");
 
   const status = await siteTokenStatus(cookie);
+  let needToken = true;
   if (!status.ok) {
     log("Could not read site token status:", status.status, status.body);
   } else {
@@ -312,29 +332,38 @@ async function main() {
       `Site token present=${status.present} valid=${status.valid} exp=${status.expiresAt} apiOk=${status.apiOk}`,
     );
     if (status.valid && status.apiOk !== false && !FORCE) {
-      log("Token still good — nothing to do. Set FORCE=1 to push anyway.");
-      return;
+      log("Token still good — skipping Chrome/token push.");
+      needToken = false;
     }
   }
 
-  log("Reading token from Chrome CDP…");
-  const token = await readTokenFromChrome();
-  const exp = decodeExp(token);
-  log(
-    `Got browser token exp=${exp ? new Date(exp * 1000).toISOString() : "unknown"}`,
-  );
+  if (needToken) {
+    log("Reading token from Chrome CDP…");
+    const token = await readTokenFromChrome();
+    const exp = decodeExp(token);
+    log(
+      `Got browser token exp=${exp ? new Date(exp * 1000).toISOString() : "unknown"}`,
+    );
 
-  // Also write local copies for this machine
-  await writeFileSafe(resolve(ROOT, ".parlamentum-token"), token);
-  await writeFileSafe("/tmp/parl-token.txt", token);
+    await writeFileSafe(resolve(ROOT, ".parlamentum-token"), token);
+    await writeFileSafe("/tmp/parl-token.txt", token);
 
-  const pushed = await pushToken(cookie, token);
-  log("Pushed to site:", JSON.stringify(pushed));
+    const pushed = await pushToken(cookie, token);
+    log("Pushed to site:", JSON.stringify(pushed));
 
-  try {
-    await updateVercelEnv(token);
-  } catch (err) {
-    log("Vercel update failed:", err instanceof Error ? err.message : err);
+    try {
+      await updateVercelEnv(token);
+    } catch (err) {
+      log("Vercel update failed:", err instanceof Error ? err.message : err);
+    }
+  }
+
+  if (SKIP_SYNC) {
+    log("SKIP_SYNC set — not calling sync-parlamentum.");
+  } else {
+    log("Refreshing live Parlamentum feeds on the site…");
+    const synced = await syncParlamentum(cookie);
+    log("Sync ok:", JSON.stringify(synced));
   }
 
   log("Done.");

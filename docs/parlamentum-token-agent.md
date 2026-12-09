@@ -3,7 +3,9 @@
 Parlamentum session JWTs expire about weekly. This agent does **not** log in
 with your Parlamentum password. It reads `localStorage.token` from a Chrome
 window that is already signed in (CDP on port 9399 — same setup as the gameplay
-agent), then pushes that token into the Newfoundland site.
+agent), pushes that token into the Newfoundland site when needed, then calls
+**Sync Parlamentum** once so parliament/news refresh live — a few seconds of
+host CPU, not a polling loop.
 
 ## One-time setup
 
@@ -29,12 +31,22 @@ $env:CDP_URL="http://127.0.0.1:9399"
 node scripts/parlamentum-token-agent.mjs
 ```
 
-Force a push even if the site still thinks the token is valid:
+Force a token push even if the site still thinks the token is valid:
 
 ```powershell
 $env:FORCE="1"
 node scripts/parlamentum-token-agent.mjs
 ```
+
+Skip the live sync step (token only):
+
+```powershell
+$env:SKIP_SYNC="1"
+node scripts/parlamentum-token-agent.mjs
+```
+
+Schedule every few hours on your PC (Task Scheduler) — the **site** only runs
+one short sync per run.
 
 ## Optional: also update Vercel env
 
