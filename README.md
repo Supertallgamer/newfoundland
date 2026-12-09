@@ -21,7 +21,7 @@ Production: `npm run build && npm start` (Next.js serves the UI and `/api/*`).
 - http://127.0.0.1:3947/admin
 - Credentials are **never** shipped in the site. Configure them via host secrets
   `ADMIN_USERNAME` + `ADMIN_DOOR_CODE` (primary login), optional `ADMIN_USERS`
-  JSON for extra accounts (e.g. `[{"username":"Jonas","password":"…"}]`), or a
+  JSON for extra accounts (e.g. `[{"username":"editor","password":"…"}]`), or a
   local gitignored `.admin-local.json` (see `.admin-local.json.example`).
 - Login is checked on the server; the session cookie is HttpOnly.
 - Edits apply to the live site as you type — no refresh needed
@@ -38,6 +38,14 @@ npm run sync:news
 ```
 
 While `npm run dev` runs, `/api/national-news` can also pull live if a token is present.
+
+When the JWT expires (~weekly), run the token agent (Chrome must already be
+signed into parlamentum.org with CDP on 9399) — see
+`docs/parlamentum-token-agent.md`:
+
+```bash
+SITE_URL=https://YOUR-APP.vercel.app npm run agent:parlamentum-token
+```
 
 ## Client notes already in the build
 

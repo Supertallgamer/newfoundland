@@ -553,5 +553,48 @@ export async function handleAdminApi(req, res, root) {
     return send(200, result);
   }
 
+  if (path === "/api/admin/parlamentum-token" && req.method === "GET") {
+    if (!credentials) {
+      return send(503, { error: "Admin is not configured on this host." });
+    }
+    const session = verifySessionToken(cookies[COOKIE], credentials.password);
+    if (!session) {
+      return send(401, { error: "Admin login required." });
+    }
+    const { parlamentumTokenProbe } = await import("./parlamentumToken.mjs");
+    const status = await parlamentumTokenProbe(root);
+    return send(200, {
+      present: status.present,
+      valid: status.valid,
+      expiresAt: status.expiresAt,
+      apiOk: status.apiOk,
+    });
+  }
+
+  if (path === "/api/admin/parlamentum-token" && req.method === "POST") {
+    if (!credentials) {
+      return send(503, { error: "Admin is not configured on this host." });
+    }
+    const session = verifySessionToken(cookies[COOKIE], credentials.password);
+    if (!session) {
+      return send(401, { error: "Admin login required." });
+    }
+    const body = await readJsonBody(req);
+    try {
+      const { writeParlamentumToken } = await import("./parlamentumToken.mjs");
+      const status = await writeParlamentumToken(body.token, root);
+      return send(200, {
+        ok: true,
+        present: true,
+        valid: status.valid,
+        expiresAt: status.expiresAt,
+      });
+    } catch (err) {
+      return send(400, {
+        error: err instanceof Error ? err.message : "Invalid token",
+      });
+    }
+  }
+
   return send(404, { error: "Not found" });
 }

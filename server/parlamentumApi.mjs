@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveParlamentumToken } from "./parlamentumToken.mjs";
 
 const PAPER_ID = "cmv3so5aq1z4a9k12rnpv195m";
 const PAPER_NAME = "The Newfoundland Evening Herald";
@@ -10,23 +11,7 @@ const MODULE_DIR = dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = resolve(MODULE_DIR, "..");
 
 export async function readToken(root) {
-  if (process.env.PARLAMENTUM_TOKEN?.trim()) {
-    return process.env.PARLAMENTUM_TOKEN.trim();
-  }
-  for (const path of [
-    process.env.PARLAMENTUM_TOKEN_FILE,
-    "/tmp/parl-token.txt",
-    resolve(root || APP_ROOT, ".parlamentum-token"),
-    resolve(APP_ROOT, ".parlamentum-token"),
-  ].filter(Boolean)) {
-    try {
-      const token = (await readFile(path, "utf8")).trim();
-      if (token) return token;
-    } catch {
-      /* continue */
-    }
-  }
-  return null;
+  return resolveParlamentumToken(root || APP_ROOT);
 }
 
 /** Read cached JSON from server/data (never from publicly served static paths). */

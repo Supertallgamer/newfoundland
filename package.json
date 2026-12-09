@@ -13,7 +13,8 @@
     "sync:members": "node scripts/sync-parlamentum-members.mjs",
     "sync:politics": "node scripts/sync-parlamentum-politics.mjs",
     "sync:media-keys": "node scripts/build-media-url-keys.mjs",
-    "sync:parlamentum": "npm run sync:news && npm run sync:state && npm run sync:members && npm run sync:politics && npm run sync:media-keys"
+    "sync:parlamentum": "npm run sync:news && npm run sync:state && npm run sync:members && npm run sync:politics && npm run sync:media-keys",
+    "agent:parlamentum-token": "node scripts/parlamentum-token-agent.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",
