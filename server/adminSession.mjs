@@ -26,47 +26,81 @@ function fromB64url(input) {
   return Buffer.from(input, "base64url").toString("utf8");
 }
 
-async function readLocalFile(root) {
+function normalizeUser(entry) {
+  if (!entry?.username || entry?.password == null || entry.password === "") {
+    return null;
+  }
+  return {
+    username: String(entry.username).trim(),
+    password: String(entry.password),
+  };
+}
+
+/** Parse ADMIN_USERS JSON: `[{username,password},…]` or `{users:[…]}`. */
+function parseUsersJson(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : parsed?.users;
+    if (!Array.isArray(list)) return [];
+    return list.map(normalizeUser).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+async function readLocalUsers(root) {
   try {
     const raw = await readFile(resolve(root, ".admin-local.json"), "utf8");
     const parsed = JSON.parse(raw);
-    if (parsed?.username && parsed?.password) {
-      return {
-        username: String(parsed.username).trim(),
-        password: String(parsed.password),
-      };
+    if (Array.isArray(parsed?.users)) {
+      return parsed.users.map(normalizeUser).filter(Boolean);
     }
+    const single = normalizeUser(parsed);
+    return single ? [single] : [];
   } catch {
     /* optional local-only file */
   }
-  return null;
+  return [];
 }
 
 /**
  * Credentials only from host secrets or a gitignored local file — never shipped
- * in source. No database required for staff login.
+ * in source. Supports one primary pair plus extra users via ADMIN_USERS.
  */
 export async function loadAdminCredentials(root = process.cwd()) {
+  const collected = [];
+
   const envUser = process.env.ADMIN_USERNAME?.trim();
   const envPass =
     process.env.ADMIN_DOOR_CODE?.trim() ||
     process.env.ADMIN_PASSWORD?.trim();
-
   if (envPass) {
-    // Always require a username on published hosts so door-code-only probes fail.
-    return {
+    collected.push({
       username: envUser || "admin",
       password: envPass,
-      requireUsername: true,
-    };
+    });
   }
 
-  const local = await readLocalFile(root);
-  if (local) {
-    return { ...local, requireUsername: true };
-  }
+  const extra = process.env.ADMIN_USERS?.trim();
+  if (extra) collected.push(...parseUsersJson(extra));
 
-  return null;
+  collected.push(...(await readLocalUsers(root)));
+
+  const byName = new Map();
+  for (const user of collected) {
+    const key = user.username.toLowerCase();
+    if (!byName.has(key)) byName.set(key, user);
+  }
+  const users = [...byName.values()];
+  if (!users.length) return null;
+
+  // Legacy single-user fields kept for session helpers that only need “configured”.
+  return {
+    users,
+    username: users[0].username,
+    password: users[0].password,
+    requireUsername: true,
+  };
 }
 
 function isProductionHost() {
@@ -143,27 +177,32 @@ export function safeEqual(a, b) {
   return timingSafeEqual(left, right);
 }
 
-/** Validate login fields against loaded credentials. */
+/** Validate login fields against any configured admin user. */
 export function matchAdminLogin(credentials, username, password) {
-  if (!credentials?.password) return { ok: false, username: "" };
-  const passOk = safeEqual(password, credentials.password);
-  if (!passOk) return { ok: false, username: "" };
+  const users = credentials?.users?.length
+    ? credentials.users
+    : credentials?.password
+      ? [
+          {
+            username: credentials.username || "admin",
+            password: credentials.password,
+          },
+        ]
+      : [];
+  if (!users.length) return { ok: false, username: "" };
 
-  if (credentials.requireUsername) {
-    const userOk = safeEqual(
-      String(username || "").trim().toLowerCase(),
-      credentials.username.toLowerCase(),
-    );
-    if (!userOk) return { ok: false, username: "" };
-    return { ok: true, username: credentials.username.trim().toLowerCase() };
+  const typedUser = String(username || "").trim().toLowerCase();
+  const typedPass = String(password || "");
+  if (!typedUser || !typedPass) return { ok: false, username: "" };
+
+  for (const user of users) {
+    const userOk = safeEqual(typedUser, user.username.toLowerCase());
+    const passOk = safeEqual(typedPass, user.password);
+    if (userOk && passOk) {
+      return { ok: true, username: user.username.trim().toLowerCase() };
+    }
   }
-
-  // Door-code-only: password is enough; keep a typed name for the session label.
-  const typed = String(username || "").trim().toLowerCase();
-  return {
-    ok: true,
-    username: typed || credentials.username.trim().toLowerCase(),
-  };
+  return { ok: false, username: "" };
 }
 
 export function parseCookies(header) {

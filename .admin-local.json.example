@@ -1,4 +1,12 @@
 {
-  "username": "your-admin-username",
-  "password": "your-admin-password"
+  "users": [
+    {
+      "username": "your-admin-username",
+      "password": "your-admin-password"
+    },
+    {
+      "username": "another-editor",
+      "password": "another-password"
+    }
+  ]
 }

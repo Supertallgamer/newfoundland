@@ -20,8 +20,9 @@ Production: `npm run build && npm start` (Next.js serves the UI and `/api/*`).
 
 - http://127.0.0.1:3947/admin
 - Credentials are **never** shipped in the site. Configure them via host secrets
-  `ADMIN_USERNAME` + `ADMIN_DOOR_CODE`, or a local gitignored `.admin-local.json`
-  (see `.admin-local.json.example`).
+  `ADMIN_USERNAME` + `ADMIN_DOOR_CODE` (primary login), optional `ADMIN_USERS`
+  JSON for extra accounts (e.g. `[{"username":"Jonas","password":"…"}]`), or a
+  local gitignored `.admin-local.json` (see `.admin-local.json.example`).
 - Login is checked on the server; the session cookie is HttpOnly.
 - Edits apply to the live site as you type — no refresh needed
 - Edit title, motto, proclamation, YouTube, Discord, wiki, country link, coat of arms URL
