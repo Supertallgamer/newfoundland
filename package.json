@@ -16,7 +16,7 @@
     "sync:parlamentum": "npm run sync:news && npm run sync:state && npm run sync:members && npm run sync:politics && npm run sync:media-keys"
   },
   "dependencies": {
-    "next": "^15.5.7",
+    "next": "^15.5.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
