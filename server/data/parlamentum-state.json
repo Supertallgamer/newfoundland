@@ -1,0 +1,102 @@
+{
+  "source": "parlamentum-state",
+  "syncedAt": "2026-12-07T18:59:07.671Z",
+  "id": "cmvtaocwz9jbr9nz5x0msznat",
+  "name": "Dominion of Newfoundland",
+  "government": "DEMOCRACY",
+  "ideology": "SOCIALISM",
+  "congressSeats": 20,
+  "partyCount": 7,
+  "flagUrl": "https://parlamentum.org/api/uploads/flag-cmvtaocwz9jbr9nz5x0msznat-1795621832012?v=1795621832013",
+  "president": {
+    "id": "cmv2nbx3m01k2rohdvtnnbl5l",
+    "name": "Johan",
+    "avatarUrl": "/api/uploads/avatar-cmv2nbx3m01k2rohdvtnnbl5l?v=1791719072670"
+  },
+  "ministers": [
+    {
+      "role": "INTERIOR",
+      "player": {
+        "id": "cmvpahkp51cji13ze8c05n8f4",
+        "name": "Dat",
+        "avatarUrl": "/api/uploads/avatar-cmvpahkp51cji13ze8c05n8f4?v=1793214219344"
+      }
+    },
+    {
+      "role": "FOREIGN",
+      "player": {
+        "id": "cmv5wiaxm086sotiytn1j7l3k",
+        "name": "A819",
+        "avatarUrl": "/api/uploads/avatar-cmv5wiaxm086sotiytn1j7l3k?v=1793925243795"
+      }
+    },
+    {
+      "role": "FINANCE",
+      "player": {
+        "id": "cmurqov033y8495wc7oj0d3fv",
+        "name": "Wrenley",
+        "avatarUrl": "/api/uploads/avatar-cmurqov033y8495wc7oj0d3fv?v=1796594256695"
+      }
+    },
+    {
+      "role": "DEFENSE",
+      "player": {
+        "id": "cmv95r5xl0q62ow4t3pe03ubt",
+        "name": "Argus_Tweed",
+        "avatarUrl": "/api/uploads/avatar-cmv95r5xl0q62ow4t3pe03ubt?v=1793843237732"
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "cmubpoe6600bq3s1aaqzh13ct",
+      "name": "Newfoundland",
+      "residents": 60,
+      "autonomy": null
+    },
+    {
+      "id": "cmubpogs900d03s1awjcmosly",
+      "name": "Prince Edward Island",
+      "residents": 26,
+      "autonomy": {
+        "since": "2026-11-22T17:27:15.050Z",
+        "governor": {
+          "id": "cmv2n7h5s00ml8gj3y11gohvp",
+          "name": "Pinny"
+        }
+      }
+    },
+    {
+      "id": "cmubpoi4c00dp3s1a1bxsex32",
+      "name": "Victoria Island–Ellesmere Island",
+      "residents": 19,
+      "autonomy": {
+        "since": "2026-11-23T23:37:06.201Z",
+        "governor": {
+          "id": "cmw2780iw0b9esc9gawzewcb7",
+          "name": "Obed_Marsh"
+        }
+      }
+    }
+  ],
+  "elections": {
+    "parliamentary": {
+      "status": "SCHEDULED",
+      "opensAt": "2026-12-08T15:20:14.148Z",
+      "closesAt": "2026-12-09T15:20:14.148Z",
+      "votes": 0
+    },
+    "presidential": {
+      "status": "OPEN",
+      "opensAt": "2026-12-06T20:00:55.069Z",
+      "closesAt": "2026-12-07T20:00:55.069Z",
+      "votes": 25
+    },
+    "leadership": null
+  },
+  "capital": {
+    "name": "Newfoundland",
+    "slug": "ca-newfoundland"
+  },
+  "citizenCount": 93
+}

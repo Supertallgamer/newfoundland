@@ -1,0 +1,101 @@
+{
+  "source": "parlamentum-state",
+  "roster": "government",
+  "syncedAt": "2026-12-07T18:59:07.671Z",
+  "stateId": "cmvtaocwz9jbr9nz5x0msznat",
+  "stateName": "Dominion of Newfoundland",
+  "congressSeats": 20,
+  "members": [
+    {
+      "id": "cmv2nbx3m01k2rohdvtnnbl5l",
+      "name": "Johan",
+      "role": "PRESIDENT",
+      "roleLabel": "Prime Minister / President",
+      "kind": "president",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmv2nbx3m01k2rohdvtnnbl5l?v=1791719072670",
+      "summary": "Prime Minister / President of Dominion of Newfoundland.",
+      "description": "Johan serves as Prime Minister / President of Dominion of Newfoundland. They lead His Majesty's Government, answer in the chamber, and speak for the Dominion at home and abroad.",
+      "party": null,
+      "region": "Newfoundland",
+      "profileUrl": "https://parlamentum.org/profile/cmv2nbx3m01k2rohdvtnnbl5l"
+    },
+    {
+      "id": "cmvpahkp51cji13ze8c05n8f4",
+      "name": "Dat",
+      "role": "INTERIOR",
+      "roleLabel": "Interior Minister",
+      "kind": "minister",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmvpahkp51cji13ze8c05n8f4?v=1793214219344",
+      "summary": "Interior Minister in the Royal Government.",
+      "description": "Dat holds the office of Interior Minister in the Royal Government of Dominion of Newfoundland. Their portfolio covers the day-to-day duties of that ministry within Parliament and the Crown's administration.",
+      "party": null,
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmvpahkp51cji13ze8c05n8f4"
+    },
+    {
+      "id": "cmv5wiaxm086sotiytn1j7l3k",
+      "name": "A819",
+      "role": "FOREIGN",
+      "roleLabel": "Foreign Minister",
+      "kind": "minister",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmv5wiaxm086sotiytn1j7l3k?v=1793925243795",
+      "summary": "Foreign Minister in the Royal Government.",
+      "description": "A819 holds the office of Foreign Minister in the Royal Government of Dominion of Newfoundland. Their portfolio covers the day-to-day duties of that ministry within Parliament and the Crown's administration.",
+      "party": null,
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmv5wiaxm086sotiytn1j7l3k"
+    },
+    {
+      "id": "cmurqov033y8495wc7oj0d3fv",
+      "name": "Wrenley",
+      "role": "FINANCE",
+      "roleLabel": "Finance Minister",
+      "kind": "minister",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmurqov033y8495wc7oj0d3fv?v=1796594256695",
+      "summary": "Finance Minister in the Royal Government.",
+      "description": "Wrenley holds the office of Finance Minister in the Royal Government of Dominion of Newfoundland. Their portfolio covers the day-to-day duties of that ministry within Parliament and the Crown's administration.",
+      "party": null,
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmurqov033y8495wc7oj0d3fv"
+    },
+    {
+      "id": "cmv95r5xl0q62ow4t3pe03ubt",
+      "name": "Argus_Tweed",
+      "role": "DEFENSE",
+      "roleLabel": "Defence Minister",
+      "kind": "minister",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmv95r5xl0q62ow4t3pe03ubt?v=1793843237732",
+      "summary": "Defence Minister in the Royal Government.",
+      "description": "Argus_Tweed holds the office of Defence Minister in the Royal Government of Dominion of Newfoundland. Their portfolio covers the day-to-day duties of that ministry within Parliament and the Crown's administration.",
+      "party": null,
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmv95r5xl0q62ow4t3pe03ubt"
+    },
+    {
+      "id": "cmv2n7h5s00ml8gj3y11gohvp",
+      "name": "Pinny",
+      "role": "GOVERNOR",
+      "roleLabel": "Governor of Prince Edward Island",
+      "kind": "governor",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmv2n7h5s00ml8gj3y11gohvp?v=1793659876656",
+      "summary": "Governs Prince Edward Island under the Crown.",
+      "description": "Pinny is Governor of Prince Edward Island under the Crown. They oversee provincial affairs and report through the imperial institutions of Dominion of Newfoundland.",
+      "party": null,
+      "region": "Prince Edward Island",
+      "profileUrl": "https://parlamentum.org/profile/cmv2n7h5s00ml8gj3y11gohvp"
+    },
+    {
+      "id": "cmw2780iw0b9esc9gawzewcb7",
+      "name": "Obed_Marsh",
+      "role": "GOVERNOR",
+      "roleLabel": "Governor of Victoria Island\u2013Ellesmere Island",
+      "kind": "governor",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmw2780iw0b9esc9gawzewcb7?v=1794502034400",
+      "summary": "Governs Victoria Island\u2013Ellesmere Island under the Crown.",
+      "description": "Obed_Marsh is Governor of Victoria Island\u2013Ellesmere Island under the Crown. They oversee provincial affairs and report through the imperial institutions of Dominion of Newfoundland.",
+      "party": null,
+      "region": "Victoria Island\u2013Ellesmere Island",
+      "profileUrl": "https://parlamentum.org/profile/cmw2780iw0b9esc9gawzewcb7"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "source": "parlamentum-politics",
+  "syncedAt": "2026-12-07T19:27:17.978736Z",
+  "stateId": "cmvtaocwz9jbr9nz5x0msznat",
+  "stateName": "Dominion of Newfoundland",
+  "congressSeats": 20,
+  "vacantSeats": 0,
+  "parliament": [
+    {
+      "partyId": "cmvtarvn49ji89nz57fnr2lpg",
+      "abbr": "UNP",
+      "name": "Unionist Newfoundlander Party",
+      "avatarUrl": "/api/uploads/party-cmvtarvn49ji89nz57fnr2lpg?v=1793264596997",
+      "seats": 7,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmv2nbx3m01k2rohdvtnnbl5l",
+          "name": "Johan",
+          "avatarUrl": "/api/uploads/avatar-cmv2nbx3m01k2rohdvtnnbl5l?v=1791719072670",
+          "role": "LEADER"
+        },
+        {
+          "id": "cmv2x7jmv02l39k12feyxrrxl",
+          "name": "Ridgen",
+          "avatarUrl": "/api/uploads/avatar-cmv2x7jmv02l39k12feyxrrxl?v=1793654399487",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmurqov033y8495wc7oj0d3fv",
+          "name": "Wrenley",
+          "avatarUrl": "/api/uploads/avatar-cmurqov033y8495wc7oj0d3fv?v=1796594256695",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmv5wiaxm086sotiytn1j7l3k",
+          "name": "A819",
+          "avatarUrl": "/api/uploads/avatar-cmv5wiaxm086sotiytn1j7l3k?v=1793925243795",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmvv5d5l70y51evqsgh73kqn7",
+          "name": "John_I",
+          "avatarUrl": "/api/uploads/avatar-cmvv5d5l70y51evqsgh73kqn7?v=1794256495835",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmut6flmclccu95wceggfdbqs",
+          "name": "sardine",
+          "avatarUrl": "/api/uploads/avatar-cmut6flmclccu95wceggfdbqs?v=1791654764056",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmwfqjik6007l3m0m5b419e8t",
+          "name": "Romanical",
+          "avatarUrl": "/api/uploads/avatar-cmwfqjik6007l3m0m5b419e8t?v=1794779503403",
+          "role": "SECRETARY"
+        }
+      ]
+    },
+    {
+      "partyId": "cmvtxhhe5c3t1o28054p69cv8",
+      "abbr": "TPC",
+      "name": "The Party of Christ",
+      "avatarUrl": "/api/uploads/party-cmvtxhhe5c3t1o28054p69cv8?v=1793302780356",
+      "seats": 2,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmw36yilu0rdhp9vfa7n3rhmg",
+          "name": "jeevacation",
+          "avatarUrl": null,
+          "role": "LEADER"
+        },
+        {
+          "id": "cmw22cq1g01mw6ah4waf9blwz",
+          "name": "Br0T4T0pr0",
+          "avatarUrl": null,
+          "role": "SECRETARY"
+        }
+      ]
+    },
+    {
+      "partyId": "cmw56idho03euppt2ha4dtrp7",
+      "abbr": "EOD",
+      "name": "English Official Doctrine",
+      "avatarUrl": "/api/uploads/party-cmw56idho03euppt2ha4dtrp7?v=1795624167572",
+      "seats": 1,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmw2780iw0b9esc9gawzewcb7",
+          "name": "Obed_Marsh",
+          "avatarUrl": "/api/uploads/avatar-cmw2780iw0b9esc9gawzewcb7?v=1794502034400",
+          "role": "LEADER"
+        }
+      ]
+    },
+    {
+      "partyId": "cmw7v8jam0i84129y5xv1hop3",
+      "abbr": "FLOP",
+      "name": "Federalist League of the People",
+      "avatarUrl": "/api/uploads/party-cmw7v8jam0i84129y5xv1hop3?v=1794144374698",
+      "seats": 1,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmw2ywjos0yo1zllzkj1e1zwk",
+          "name": "CameronVII",
+          "avatarUrl": "/api/uploads/avatar-cmw2ywjos0yo1zllzkj1e1zwk?v=1793968351134",
+          "role": "LEADER"
+        }
+      ]
+    },
+    {
+      "partyId": "cmw9oyhw5065kef8558ddpcf7",
+      "abbr": "FTIP",
+      "name": "Fair Trade Industrial Party",
+      "avatarUrl": "/api/uploads/party-cmw9oyhw5065kef8558ddpcf7?v=1794254761049",
+      "seats": 3,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmvnl2xqb1bhqehpbh9socuyo",
+          "name": "Doople",
+          "avatarUrl": "/api/uploads/avatar-cmvnl2xqb1bhqehpbh9socuyo?v=1792954498897",
+          "role": "LEADER"
+        },
+        {
+          "id": "cmvpahkp51cji13ze8c05n8f4",
+          "name": "Dat",
+          "avatarUrl": "/api/uploads/avatar-cmvpahkp51cji13ze8c05n8f4?v=1793214219344",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmx0xb41i08j5snk41ivq16ft",
+          "name": "ElectroGypsy",
+          "avatarUrl": null,
+          "role": "SECRETARY"
+        }
+      ]
+    },
+    {
+      "partyId": "cmwb5rcto04i1dvwvf0y0t4iy",
+      "abbr": "NPPN",
+      "name": "National People's Party of Newfoundland",
+      "avatarUrl": "/api/uploads/party-cmwb5rcto04i1dvwvf0y0t4iy?v=1794343447519",
+      "seats": 4,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmw62rc6r0yfw107ws81rfvxc",
+          "name": "Owaris",
+          "avatarUrl": "/api/uploads/avatar-cmw62rc6r0yfw107ws81rfvxc?v=1794345543274",
+          "role": "LEADER"
+        },
+        {
+          "id": "cmvue9cuf0il6hk9ib1kywla4",
+          "name": "Unbrokeable",
+          "avatarUrl": "/api/uploads/avatar-cmvue9cuf0il6hk9ib1kywla4?v=1793578731297",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmw7tirzd0az8zn3yh9sq3p3j",
+          "name": "Rogue",
+          "avatarUrl": "/api/uploads/avatar-cmw7tirzd0az8zn3yh9sq3p3j?v=1794874673048",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmun7cnw40vrvymjndqgul4cu",
+          "name": "JohnNhoj",
+          "avatarUrl": "/api/uploads/avatar-cmun7cnw40vrvymjndqgul4cu?v=1795141697511",
+          "role": "MEMBER"
+        }
+      ]
+    },
+    {
+      "partyId": "cmwh2t6yl01sfziwmgpe6eatf",
+      "abbr": "TAIA",
+      "name": "The Acadian Islander Alliance",
+      "avatarUrl": "/api/uploads/party-cmwh2t6yl01sfziwmgpe6eatf?v=1794701291528",
+      "seats": 2,
+      "vacant": 0,
+      "occupants": [
+        {
+          "id": "cmv95r5xl0q62ow4t3pe03ubt",
+          "name": "Argus_Tweed",
+          "avatarUrl": "/api/uploads/avatar-cmv95r5xl0q62ow4t3pe03ubt?v=1793843237732",
+          "role": "LEADER"
+        },
+        {
+          "id": "cmv2n7h5s00ml8gj3y11gohvp",
+          "name": "Pinny",
+          "avatarUrl": "/api/uploads/avatar-cmv2n7h5s00ml8gj3y11gohvp?v=1793659876656",
+          "role": "SECRETARY"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "newfoundland-empire",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3947",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p ${PORT:-3947}",
+    "lint": "oxlint",
+    "sync:news": "node scripts/sync-national-news.mjs",
+    "sync:state": "node scripts/sync-parlamentum-state.mjs",
+    "sync:members": "node scripts/sync-parlamentum-members.mjs",
+    "sync:politics": "node scripts/sync-parlamentum-politics.mjs",
+    "sync:media-keys": "node scripts/build-media-url-keys.mjs",
+    "sync:parlamentum": "npm run sync:news && npm run sync:state && npm run sync:members && npm run sync:politics && npm run sync:media-keys"
+  },
+  "dependencies": {
+    "next": "^15.5.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~5.9.3"
+  }
+}
