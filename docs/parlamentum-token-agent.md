@@ -1,11 +1,18 @@
 # Parlamentum token refresh agent
 
-Parlamentum session JWTs expire about weekly. This agent does **not** log in
-with your Parlamentum password. It reads `localStorage.token` from a Chrome
-window that is already signed in (CDP on port 9399 — same setup as the gameplay
-agent), pushes that token into the Newfoundland site when needed, then calls
-**Sync Parlamentum** once so parliament/news refresh live — a few seconds of
-host CPU, not a polling loop.
+## Cloud agent (preferred)
+
+See sibling project `parlamentum-token-agent/` (Agent SDK). On the published host it
+runs on a **12-hour cron**, logs into Parlamentum with `PARLAMENTUM_EMAIL` /
+`PARLAMENTUM_PASSWORD` when the JWT is within 6 hours of expiry, pushes the
+token to `SITE_URL`, then runs one Sync. That uses **agent** CPU, not the
+public website’s budget.
+
+## Local Chrome agent (fallback)
+
+Parlamentum session JWTs expire about weekly. The local script can also read
+`localStorage.token` from a signed-in Chrome window (CDP on port 9399), push
+it into the Newfoundland site, then call **Sync Parlamentum** once.
 
 ## One-time setup
 

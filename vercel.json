@@ -1,5 +1,18 @@
 {
   "framework": "nextjs",
   "buildCommand": "next build",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "britain-parlamentum.vercel.app"
+        }
+      ],
+      "destination": "https://newfoundland-parlamentum.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
 }

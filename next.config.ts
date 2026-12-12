@@ -4,13 +4,19 @@ import { fileURLToPath } from "node:url";
 
 const appDir = path.dirname(fileURLToPath(import.meta.url));
 
+// Next.js dev tooling needs 'unsafe-eval'; production stays tighter.
+const scriptSrc =
+  process.env.NODE_ENV === "development"
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+    : "script-src 'self' 'unsafe-inline'";
+
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  scriptSrc,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https://i.ibb.co https://ibb.co https://imgbb.com https://www.imgbb.com https://parlamentum.org https://www.parlamentum.org https://i.hizliresim.com",
@@ -21,12 +27,19 @@ const CONTENT_SECURITY_POLICY = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Local preview may hit 127.0.0.1 while Next treats the host as localhost.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
   // Keep this app's tracing inside newfoundland-empire, not the parent monorepo.
   outputFileTracingRoot: appDir,
-  // Ensure cached Parlamentum JSON ships with the API serverless/host bundle.
+  // Ensure cached Parlamentum JSON + citizen SQL migrations ship with the API bundle.
   outputFileTracingIncludes: {
-    "/api/**/*": ["./server/data/**/*.json", "./server/**/*.mjs"],
-    "/*": ["./server/data/**/*.json"],
+    "/api/**/*": [
+      "./server/data/**/*.json",
+      "./server/**/*.mjs",
+      "./migrations/**/*.sql",
+    ],
+    "/*": ["./server/data/**/*.json", "./migrations/**/*.sql"],
   },
   eslint: {
     ignoreDuringBuilds: true,

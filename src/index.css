@@ -116,6 +116,9 @@ img {
   gap: 0.15rem 0.95rem;
   font-size: 0.92rem;
   color: rgba(239, 232, 218, 0.78);
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
 }
 
 .nav a:hover {
@@ -126,6 +129,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .btn {
@@ -140,6 +144,8 @@ img {
   font-weight: 650;
   letter-spacing: 0.02em;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -217,15 +223,16 @@ img {
     url("/assets/hero.jpg") center/cover no-repeat;
 }
 
+/* Hero art already carries the maple-leaf ensign — keep overlay faint. */
 .hero-flag {
   position: absolute;
   right: 0;
   top: 0;
   bottom: 0;
-  width: min(42vw, 520px);
-  opacity: 0.28;
+  width: min(28vw, 360px);
+  opacity: 0.1;
   background:
-    linear-gradient(90deg, rgba(13, 24, 40, 0.95), transparent 35%),
+    linear-gradient(90deg, rgba(13, 24, 40, 0.95), transparent 40%),
     url("/assets/flag.png") right center / cover no-repeat;
   pointer-events: none;
 }
@@ -1148,6 +1155,47 @@ img {
   text-align: center;
 }
 
+/* Home teaser: clamp long admin text; full page keeps everything. */
+.proclamation-body-teaser {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.proclamation-page .proclamation-full {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.4rem 1.35rem 1.5rem;
+  gap: 0.85rem;
+}
+
+.proclamation-page h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  color: var(--blood);
+  font-style: italic;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.proclamation-full-body {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.proclamation-full-body p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
 .proclamation-footer {
   display: flex;
   align-items: center;
@@ -1163,6 +1211,12 @@ img {
   font-size: 0.88rem;
   color: var(--blood);
   text-align: left;
+  text-decoration: none;
+}
+
+.proclamation-more:hover,
+.proclamation-more:focus-visible {
+  text-decoration: underline;
 }
 
 .proclamation-motto {
@@ -1806,4 +1860,368 @@ img {
     font-size: 0.64rem;
     padding: 0.95rem 1rem;
   }
+}
+
+/* V2 citizen registry, chat, votes */
+.citizen-auth-page,
+.chat-page,
+.votes-page,
+.vote-detail-page {
+  max-width: 44rem;
+}
+
+.citizen-form {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.2rem 0;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, #f7f2e8, var(--paper-2));
+  border: 1px solid rgba(122, 42, 44, 0.28);
+}
+
+.citizen-form label {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  color: var(--blood);
+}
+
+.citizen-form input,
+.citizen-form textarea {
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(13, 24, 40, 0.18);
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+.chat-log {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  max-height: 28rem;
+  overflow: auto;
+  border: 1px solid rgba(13, 24, 40, 0.12);
+  background: #fffdf8;
+  padding: 0.85rem;
+}
+
+.chat-line p {
+  margin: 0.25rem 0 0;
+}
+
+.chat-time {
+  margin-left: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.chat-compose {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.chat-compose input {
+  flex: 1;
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(13, 24, 40, 0.18);
+  background: #fffdf8;
+}
+
+.vote-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.vote-card {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(122, 42, 44, 0.22);
+  background: linear-gradient(180deg, #f7f2e8, var(--paper-2));
+}
+
+.vote-card a {
+  color: var(--blood);
+  text-decoration: none;
+}
+
+.vote-card a:hover {
+  text-decoration: underline;
+}
+
+.vote-tally {
+  list-style: none;
+  margin: 1rem 0 1.4rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.vote-tally-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vote-bar {
+  height: 0.45rem;
+  background: rgba(13, 24, 40, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.vote-bar span {
+  display: block;
+  height: 100%;
+  background: var(--blood);
+}
+
+.vote-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.chat-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.chat-tag-admin {
+  color: #dcefff;
+  background: #1d4f91;
+}
+
+.chat-tag-developer {
+  color: #f3e8ff;
+  background: #6b21a8;
+}
+
+.changelog-page {
+  max-width: 44rem;
+}
+
+.changelog-list {
+  list-style: none;
+  margin: 1.4rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.changelog-entry {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(122, 42, 44, 0.22);
+  background: linear-gradient(180deg, #f7f2e8, var(--paper-2));
+}
+
+.changelog-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.changelog-entry-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.changelog-title {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.changelog-entry time {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.changelog-entry ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.phone-dock,
+.tablet-rail {
+  display: none;
+}
+
+/* iPad / tablet composition (768–1180) */
+.site[data-device="tablet"] .topbar-inner {
+  gap: 0.65rem;
+}
+
+.site[data-device="tablet"] .brand-title {
+  font-size: clamp(0.72rem, 1.5vw, 0.92rem);
+  max-width: 11rem;
+  line-height: 1.15;
+}
+
+.site[data-device="tablet"] .nav-desktop {
+  display: none;
+}
+
+.site[data-device="tablet"] .top-actions-desktop {
+  display: none;
+}
+
+.site[data-device="tablet"] .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.15rem;
+}
+
+.site[data-device="tablet"] .tablet-rail {
+  display: flex;
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem calc(0.55rem + env(safe-area-inset-bottom, 0));
+  background: linear-gradient(180deg, rgba(10, 22, 38, 0.92), #0a1626);
+  border-top: 1px solid rgba(239, 232, 218, 0.18);
+  overflow-x: auto;
+}
+
+.site[data-device="tablet"] .tablet-rail a {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(239, 232, 218, 0.28);
+  color: #efe8da;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-radius: var(--radius);
+}
+
+.site[data-device="tablet"] .tablet-rail-changelog {
+  color: #f4e2b0;
+  border-color: rgba(212, 175, 55, 0.55);
+}
+
+.site[data-device="tablet"] .feature-row,
+.site[data-device="tablet"] .inst-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site[data-device="tablet"] .hero {
+  min-height: 580px;
+}
+
+.site[data-device="tablet"] .section,
+.site[data-device="tablet"] .page,
+.site[data-device="tablet"] .admin {
+  padding-left: 1.35rem;
+  padding-right: 1.35rem;
+}
+
+.site[data-device="tablet"] .site-end {
+  padding-bottom: 3.5rem;
+}
+
+/* Phone composition */
+.site[data-device="phone"] .nav-desktop,
+.site[data-device="phone"] .top-actions-desktop {
+  display: none;
+}
+
+.site[data-device="phone"] .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+}
+
+.site[data-device="phone"] .brand-title {
+  font-size: 0.72rem;
+  max-width: 8.5rem;
+  line-height: 1.15;
+}
+
+.site[data-device="phone"] .hero {
+  min-height: 460px;
+}
+
+.site[data-device="phone"] .hero-inner {
+  padding: 3.4rem 0.9rem 2.2rem;
+}
+
+.site[data-device="phone"] .hero-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.site[data-device="phone"] .feature-row,
+.site[data-device="phone"] .inst-grid,
+.site[data-device="phone"] .institution-split,
+.site[data-device="phone"] .admin-page-picker {
+  grid-template-columns: 1fr;
+}
+
+.site[data-device="phone"] .section,
+.site[data-device="phone"] .page,
+.site[data-device="phone"] .admin {
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+
+.site[data-device="phone"] .phone-dock {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  gap: 0.15rem;
+  padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom, 0));
+  background: #08111d;
+  border-top: 1px solid rgba(239, 232, 218, 0.16);
+}
+
+.site[data-device="phone"] .phone-dock a,
+.site[data-device="phone"] .phone-dock button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #efe8da;
+  text-decoration: none;
+  text-align: center;
+  font: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  padding: 0.55rem 0.15rem;
+  cursor: pointer;
+}
+
+.site[data-device="phone"] .site-end {
+  padding-bottom: 3.75rem;
+}
+
+.site[data-device="phone"] .chat-compose {
+  flex-direction: column;
+}
+
+.site[data-device="phone"] .motto-banner {
+  letter-spacing: 0.14em;
+  font-size: 0.6rem;
+  padding: 0.85rem 0.75rem;
 }

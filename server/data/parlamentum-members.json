@@ -1,7 +1,7 @@
 {
   "source": "parlamentum-state",
   "roster": "government",
-  "syncedAt": "2026-12-07T18:59:07.671Z",
+  "syncedAt": "2026-12-09T16:13:54.803Z",
   "stateId": "cmvtaocwz9jbr9nz5x0msznat",
   "stateName": "Dominion of Newfoundland",
   "congressSeats": 20,
@@ -77,7 +77,7 @@
       "role": "GOVERNOR",
       "roleLabel": "Governor of Prince Edward Island",
       "kind": "governor",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmv2n7h5s00ml8gj3y11gohvp?v=1793659876656",
+      "avatarUrl": null,
       "summary": "Governs Prince Edward Island under the Crown.",
       "description": "Pinny is Governor of Prince Edward Island under the Crown. They oversee provincial affairs and report through the imperial institutions of Dominion of Newfoundland.",
       "party": null,
@@ -88,13 +88,13 @@
       "id": "cmw2780iw0b9esc9gawzewcb7",
       "name": "Obed_Marsh",
       "role": "GOVERNOR",
-      "roleLabel": "Governor of Victoria Island\u2013Ellesmere Island",
+      "roleLabel": "Governor of Victoria Island–Ellesmere Island",
       "kind": "governor",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmw2780iw0b9esc9gawzewcb7?v=1794502034400",
-      "summary": "Governs Victoria Island\u2013Ellesmere Island under the Crown.",
-      "description": "Obed_Marsh is Governor of Victoria Island\u2013Ellesmere Island under the Crown. They oversee provincial affairs and report through the imperial institutions of Dominion of Newfoundland.",
+      "avatarUrl": null,
+      "summary": "Governs Victoria Island–Ellesmere Island under the Crown.",
+      "description": "Obed_Marsh is Governor of Victoria Island–Ellesmere Island under the Crown. They oversee provincial affairs and report through the imperial institutions of Dominion of Newfoundland.",
       "party": null,
-      "region": "Victoria Island\u2013Ellesmere Island",
+      "region": "Victoria Island–Ellesmere Island",
       "profileUrl": "https://parlamentum.org/profile/cmw2780iw0b9esc9gawzewcb7"
     }
   ]

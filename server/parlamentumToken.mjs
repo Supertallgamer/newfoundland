@@ -85,16 +85,22 @@ export async function writeParlamentumToken(token, root = process.cwd()) {
     throw new Error(`Token already expired (${status.expiresAt}).`);
   }
 
-  const primary = resolve(root || APP_ROOT, ".parlamentum-token");
-  await mkdir(dirname(primary), { recursive: true });
-  await writeFile(primary, `${cleaned}\n`, "utf8");
-  // Keep /tmp copy for local sync scripts.
-  try {
-    await writeFile("/tmp/parl-token.txt", `${cleaned}\n`, "utf8");
-  } catch {
-    /* optional */
-  }
+  // Always bind for this process first (serverless file writes are ephemeral).
   process.env.PARLAMENTUM_TOKEN = cleaned;
+
+  const targets = [
+    "/tmp/parl-token.txt",
+    resolve("/tmp", "newfoundland-parlamentum-token"),
+    resolve(root || APP_ROOT, ".parlamentum-token"),
+  ];
+  for (const path of targets) {
+    try {
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, `${cleaned}\n`, "utf8");
+    } catch {
+      /* best-effort on read-only hosts like Vercel */
+    }
+  }
   return status;
 }
 

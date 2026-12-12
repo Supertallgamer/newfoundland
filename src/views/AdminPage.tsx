@@ -29,9 +29,67 @@ export function AdminPage({
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [voteTitle, setVoteTitle] = useState("");
+  const [voteSummary, setVoteSummary] = useState("");
+  const [voteOptionsText, setVoteOptionsText] = useState("Aye\nNay");
+  const [voteBusy, setVoteBusy] = useState(false);
+  const [voteMessage, setVoteMessage] = useState<string | null>(null);
+  const [applications, setApplications] = useState<
+    Array<{
+      id: string;
+      username: string;
+      displayName: string;
+      status: string;
+      note: string;
+      createdAt: string;
+    }>
+  >([]);
+  const [appsLoading, setAppsLoading] = useState(false);
+  const [appsFilter, setAppsFilter] = useState<"pending" | "all">("pending");
 
   const authed = Boolean(session?.authenticated);
   const choice = ADMIN_PAGE_CHOICES.find((item) => item.id === selectedPage);
+
+  async function loadApplications(filter: "pending" | "all" = appsFilter) {
+    setAppsLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/admin/citizens?status=${filter}`, {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not load applications");
+      setApplications(data.citizens || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load applications");
+    } finally {
+      setAppsLoading(false);
+    }
+  }
+
+  async function setApplicationStatus(
+    id: string,
+    status: "approved" | "rejected" | "pending",
+  ) {
+    setError(null);
+    try {
+      const res = await fetch(
+        `/api/admin/citizens/${encodeURIComponent(id)}/status`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        },
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not update application");
+      await loadApplications(appsFilter);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update application");
+    }
+  }
 
   useEffect(() => {
     setDraft(content);
@@ -46,6 +104,12 @@ export function AdminPage({
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (selectedPage !== "citizens" || !authed) return;
+    void loadApplications(appsFilter);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load when opening the panel
+  }, [selectedPage, authed]);
 
   /** Push edits to the live site immediately — no manual refresh needed. */
   function apply(next: SiteContent) {
@@ -102,6 +166,46 @@ export function AdminPage({
   function save(e: FormEvent) {
     e.preventDefault();
     apply(draft);
+  }
+
+  async function publishVote(e: FormEvent) {
+    e.preventDefault();
+    setVoteBusy(true);
+    setVoteMessage(null);
+    setError(null);
+    const options = voteOptionsText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    try {
+      const res = await fetch("/api/votes", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: voteTitle,
+          summary: voteSummary,
+          options,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        vote?: { title?: string };
+      };
+      if (!res.ok) throw new Error(data.error || "Could not publish vote");
+      setVoteTitle("");
+      setVoteSummary("");
+      setVoteOptionsText("Aye\nNay");
+      setVoteMessage(
+        data.vote?.title
+          ? `Published “${data.vote.title}” on Public votes.`
+          : "Vote published.",
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not publish vote");
+    } finally {
+      setVoteBusy(false);
+    }
   }
 
   if (!session) {
@@ -187,7 +291,13 @@ export function AdminPage({
             >
               <strong>{item.label}</strong>
               <span>
-                {item.kind === "home" ? "Site-wide settings" : "Page copy"}
+                {item.kind === "home"
+                  ? "Site-wide settings"
+                  : item.kind === "votes"
+                    ? "Open referenda for citizens"
+                    : item.kind === "citizens"
+                      ? "Approve or decline applicants"
+                      : "Page copy"}
               </span>
             </button>
           ))}
@@ -206,6 +316,199 @@ export function AdminPage({
 
   const pageDraft =
     draft.pages[selectedPage] || { title: "", blurb: "", body: "" };
+
+  if (choice.kind === "citizens") {
+    return (
+      <div className="admin">
+        <button
+          type="button"
+          className="admin-back-pages"
+          onClick={() => {
+            setSelectedPage(null);
+            setError(null);
+          }}
+        >
+          ← All pages
+        </button>
+        <h1>Citizenship applications</h1>
+        <p className="note">
+          Citizens apply on the public site. Approve them here before they can
+          vote or use chat.
+        </p>
+        <div className="admin-actions">
+          <button
+            className="btn btn-cream"
+            type="button"
+            onClick={() => {
+              setAppsFilter("pending");
+              void loadApplications("pending");
+            }}
+          >
+            Pending
+          </button>
+          <button
+            className="btn btn-cream"
+            type="button"
+            onClick={() => {
+              setAppsFilter("all");
+              void loadApplications("all");
+            }}
+          >
+            All
+          </button>
+          <button
+            className="btn btn-cream"
+            type="button"
+            onClick={() => void loadApplications(appsFilter)}
+          >
+            Refresh
+          </button>
+        </div>
+        {error ? <p className="error">{error}</p> : null}
+        {appsLoading ? <p className="note">Loading applications…</p> : null}
+        {!appsLoading && applications.length === 0 ? (
+          <p className="note">No applications in this list.</p>
+        ) : null}
+        <ul className="vote-list">
+          {applications.map((app) => (
+            <li key={app.id} className="vote-card">
+              <strong>
+                {app.displayName}{" "}
+                <span className="note">(@{app.username})</span>
+              </strong>
+              <p className="note">
+                Status: {app.status}
+                {app.createdAt
+                  ? ` · Applied ${new Date(app.createdAt).toLocaleString()}`
+                  : ""}
+              </p>
+              {app.note ? <p>{app.note}</p> : null}
+              <div className="admin-actions">
+                {app.status !== "approved" ? (
+                  <button
+                    className="btn btn-crimson"
+                    type="button"
+                    onClick={() => void setApplicationStatus(app.id, "approved")}
+                  >
+                    Approve
+                  </button>
+                ) : null}
+                {app.status !== "rejected" ? (
+                  <button
+                    className="btn btn-cream"
+                    type="button"
+                    onClick={() => void setApplicationStatus(app.id, "rejected")}
+                  >
+                    Decline
+                  </button>
+                ) : null}
+                {app.status !== "pending" ? (
+                  <button
+                    className="btn btn-cream"
+                    type="button"
+                    onClick={() => void setApplicationStatus(app.id, "pending")}
+                  >
+                    Mark pending
+                  </button>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="admin-actions">
+          <button
+            className="btn btn-cream"
+            type="button"
+            onClick={() => setSelectedPage(null)}
+          >
+            Choose another page
+          </button>
+          <button className="btn btn-cream" type="button" onClick={logout}>
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (choice.kind === "votes") {
+    return (
+      <div className="admin">
+        <button
+          type="button"
+          className="admin-back-pages"
+          onClick={() => {
+            setSelectedPage(null);
+            setVoteMessage(null);
+            setError(null);
+          }}
+        >
+          ← All pages
+        </button>
+        <h1>Public votes</h1>
+        <p className="note">
+          Only staff can open a referendum. Citizens cast ballots on the{" "}
+          <Link to="/votes">Votes</Link> page after you publish.
+        </p>
+        {error ? <p className="error">{error}</p> : null}
+        {voteMessage ? <p className="note">{voteMessage}</p> : null}
+        <form className="citizen-form" onSubmit={publishVote}>
+          <div className="field">
+            <label htmlFor="admin-vote-title">Question title</label>
+            <input
+              id="admin-vote-title"
+              value={voteTitle}
+              onChange={(e) => setVoteTitle(e.target.value)}
+              required
+              maxLength={120}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="admin-vote-summary">Summary</label>
+            <textarea
+              id="admin-vote-summary"
+              value={voteSummary}
+              onChange={(e) => setVoteSummary(e.target.value)}
+              rows={3}
+              maxLength={800}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="admin-vote-options">Options (one per line)</label>
+            <textarea
+              id="admin-vote-options"
+              value={voteOptionsText}
+              onChange={(e) => setVoteOptionsText(e.target.value)}
+              rows={4}
+              required
+            />
+          </div>
+          <div className="admin-actions">
+            <button
+              className="btn btn-crimson"
+              type="submit"
+              disabled={voteBusy}
+            >
+              {voteBusy ? "Publishing…" : "Publish vote"}
+            </button>
+            <Link className="btn btn-cream" to="/votes">
+              View votes page
+            </Link>
+            <button
+              className="btn btn-cream"
+              type="button"
+              onClick={() => setSelectedPage(null)}
+            >
+              Choose another page
+            </button>
+            <button className="btn btn-cream" type="button" onClick={logout}>
+              Sign out
+            </button>
+          </div>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="admin">

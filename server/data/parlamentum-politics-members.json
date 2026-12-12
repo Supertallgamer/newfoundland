@@ -1,7 +1,7 @@
 {
   "source": "parlamentum-politics",
   "roster": "parliament",
-  "syncedAt": "2026-12-07T19:27:17.978736Z",
+  "syncedAt": "2026-12-09T16:13:55.338Z",
   "stateId": "cmvtaocwz9jbr9nz5x0msznat",
   "stateName": "Dominion of Newfoundland",
   "congressSeats": 20,
@@ -21,19 +21,6 @@
       "profileUrl": "https://parlamentum.org/profile/cmv95r5xl0q62ow4t3pe03ubt"
     },
     {
-      "id": "cmw2ywjos0yo1zllzkj1e1zwk",
-      "name": "CameronVII",
-      "role": "LEADER",
-      "roleLabel": "Party Leader · FLOP",
-      "kind": "member",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmw2ywjos0yo1zllzkj1e1zwk?v=1793968351134",
-      "summary": "Sits for FLOP · Federalist League of the People.",
-      "description": "CameronVII sits in the Commons for Dominion of Newfoundland with Federalist League of the People. They hold a seat among the Party Leader · FLOP.",
-      "party": "FLOP",
-      "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmw2ywjos0yo1zllzkj1e1zwk"
-    },
-    {
       "id": "cmvnl2xqb1bhqehpbh9socuyo",
       "name": "Doople",
       "role": "LEADER",
@@ -45,19 +32,6 @@
       "party": "FTIP",
       "region": null,
       "profileUrl": "https://parlamentum.org/profile/cmvnl2xqb1bhqehpbh9socuyo"
-    },
-    {
-      "id": "cmw36yilu0rdhp9vfa7n3rhmg",
-      "name": "jeevacation",
-      "role": "LEADER",
-      "roleLabel": "Party Leader · TPC",
-      "kind": "member",
-      "avatarUrl": null,
-      "summary": "Sits for TPC · The Party of Christ.",
-      "description": "jeevacation sits in the Commons for Dominion of Newfoundland with The Party of Christ. They hold a seat among the Party Leader · TPC.",
-      "party": "TPC",
-      "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmw36yilu0rdhp9vfa7n3rhmg"
     },
     {
       "id": "cmv2nbx3m01k2rohdvtnnbl5l",
@@ -86,19 +60,6 @@
       "profileUrl": "https://parlamentum.org/profile/cmw2780iw0b9esc9gawzewcb7"
     },
     {
-      "id": "cmw62rc6r0yfw107ws81rfvxc",
-      "name": "Owaris",
-      "role": "LEADER",
-      "roleLabel": "Party Leader · NPPN",
-      "kind": "member",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmw62rc6r0yfw107ws81rfvxc?v=1794345543274",
-      "summary": "Sits for NPPN · National People's Party of Newfoundland.",
-      "description": "Owaris sits in the Commons for Dominion of Newfoundland with National People's Party of Newfoundland. They hold a seat among the Party Leader · NPPN.",
-      "party": "NPPN",
-      "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmw62rc6r0yfw107ws81rfvxc"
-    },
-    {
       "id": "cmv5wiaxm086sotiytn1j7l3k",
       "name": "A819",
       "role": "SECRETARY",
@@ -112,17 +73,17 @@
       "profileUrl": "https://parlamentum.org/profile/cmv5wiaxm086sotiytn1j7l3k"
     },
     {
-      "id": "cmw22cq1g01mw6ah4waf9blwz",
-      "name": "Br0T4T0pr0",
+      "id": "cmvrkiixp64c213zeenvpp65c",
+      "name": "Bastion",
       "role": "SECRETARY",
-      "roleLabel": "Member of Parliament · TPC",
+      "roleLabel": "Member of Parliament · TAIA",
       "kind": "member",
       "avatarUrl": null,
-      "summary": "Sits for TPC · The Party of Christ.",
-      "description": "Br0T4T0pr0 sits in the Commons for Dominion of Newfoundland with The Party of Christ. They hold a seat among the Member of Parliament · TPC.",
-      "party": "TPC",
+      "summary": "Sits for TAIA · The Acadian Islander Alliance.",
+      "description": "Bastion sits in the Commons for Dominion of Newfoundland with The Acadian Islander Alliance. They hold a seat among the Member of Parliament · TAIA.",
+      "party": "TAIA",
       "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmw22cq1g01mw6ah4waf9blwz"
+      "profileUrl": "https://parlamentum.org/profile/cmvrkiixp64c213zeenvpp65c"
     },
     {
       "id": "cmvpahkp51cji13ze8c05n8f4",
@@ -138,6 +99,19 @@
       "profileUrl": "https://parlamentum.org/profile/cmvpahkp51cji13ze8c05n8f4"
     },
     {
+      "id": "cmv4lryx30gzplwnta2fu3yg7",
+      "name": "Edgar_Haven",
+      "role": "SECRETARY",
+      "roleLabel": "Member of Parliament · TAIA",
+      "kind": "member",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmv4lryx30gzplwnta2fu3yg7?v=1795816558331",
+      "summary": "Sits for TAIA · The Acadian Islander Alliance.",
+      "description": "Edgar_Haven sits in the Commons for Dominion of Newfoundland with The Acadian Islander Alliance. They hold a seat among the Member of Parliament · TAIA.",
+      "party": "TAIA",
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmv4lryx30gzplwnta2fu3yg7"
+    },
+    {
       "id": "cmx0xb41i08j5snk41ivq16ft",
       "name": "ElectroGypsy",
       "role": "SECRETARY",
@@ -151,6 +125,71 @@
       "profileUrl": "https://parlamentum.org/profile/cmx0xb41i08j5snk41ivq16ft"
     },
     {
+      "id": "cmx4278e20s90gsvjopzlqe8w",
+      "name": "Goose_egg",
+      "role": "SECRETARY",
+      "roleLabel": "Member of Parliament · UNP",
+      "kind": "member",
+      "avatarUrl": null,
+      "summary": "Sits for UNP · Unionist Newfoundlander Party.",
+      "description": "Goose_egg sits in the Commons for Dominion of Newfoundland with Unionist Newfoundlander Party. They hold a seat among the Member of Parliament · UNP.",
+      "party": "UNP",
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmx4278e20s90gsvjopzlqe8w"
+    },
+    {
+      "id": "cmvzqtt740c5maesch8v8d5p4",
+      "name": "Goose2x",
+      "role": "SECRETARY",
+      "roleLabel": "Member of Parliament · UNP",
+      "kind": "member",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmvzqtt740c5maesch8v8d5p4?v=1794674212078",
+      "summary": "Sits for UNP · Unionist Newfoundlander Party.",
+      "description": "Goose2x sits in the Commons for Dominion of Newfoundland with Unionist Newfoundlander Party. They hold a seat among the Member of Parliament · UNP.",
+      "party": "UNP",
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmvzqtt740c5maesch8v8d5p4"
+    },
+    {
+      "id": "cmvr65gd74ahsb4a4uiijlu5r",
+      "name": "Hotbar",
+      "role": "SECRETARY",
+      "roleLabel": "Member of Parliament · FTIP",
+      "kind": "member",
+      "avatarUrl": null,
+      "summary": "Sits for FTIP · Fair Trade Industrial Party.",
+      "description": "Hotbar sits in the Commons for Dominion of Newfoundland with Fair Trade Industrial Party. They hold a seat among the Member of Parliament · FTIP.",
+      "party": "FTIP",
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmvr65gd74ahsb4a4uiijlu5r"
+    },
+    {
+      "id": "cmws9bn7y08ilk5br31b5wq3t",
+      "name": "I_Will_Bring_Us_Glory",
+      "role": "SECRETARY",
+      "roleLabel": "Member of Parliament · UNP",
+      "kind": "member",
+      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmws9bn7y08ilk5br31b5wq3t?v=1796679040693",
+      "summary": "Sits for UNP · Unionist Newfoundlander Party.",
+      "description": "I_Will_Bring_Us_Glory sits in the Commons for Dominion of Newfoundland with Unionist Newfoundlander Party. They hold a seat among the Member of Parliament · UNP.",
+      "party": "UNP",
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmws9bn7y08ilk5br31b5wq3t"
+    },
+    {
+      "id": "cmv2n8wzy00u163wj5t2icr9b",
+      "name": "JackaRoni",
+      "role": "SECRETARY",
+      "roleLabel": "Member of Parliament · TAIA",
+      "kind": "member",
+      "avatarUrl": null,
+      "summary": "Sits for TAIA · The Acadian Islander Alliance.",
+      "description": "JackaRoni sits in the Commons for Dominion of Newfoundland with The Acadian Islander Alliance. They hold a seat among the Member of Parliament · TAIA.",
+      "party": "TAIA",
+      "region": null,
+      "profileUrl": "https://parlamentum.org/profile/cmv2n8wzy00u163wj5t2icr9b"
+    },
+    {
       "id": "cmvv5d5l70y51evqsgh73kqn7",
       "name": "John_I",
       "role": "SECRETARY",
@@ -162,19 +201,6 @@
       "party": "UNP",
       "region": null,
       "profileUrl": "https://parlamentum.org/profile/cmvv5d5l70y51evqsgh73kqn7"
-    },
-    {
-      "id": "cmun7cnw40vrvymjndqgul4cu",
-      "name": "JohnNhoj",
-      "role": "MEMBER",
-      "roleLabel": "Member of Parliament · NPPN",
-      "kind": "member",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmun7cnw40vrvymjndqgul4cu?v=1795141697511",
-      "summary": "Sits for NPPN · National People's Party of Newfoundland.",
-      "description": "JohnNhoj sits in the Commons for Dominion of Newfoundland with National People's Party of Newfoundland. They hold a seat among the Member of Parliament · NPPN.",
-      "party": "NPPN",
-      "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmun7cnw40vrvymjndqgul4cu"
     },
     {
       "id": "cmv2n7h5s00ml8gj3y11gohvp",
@@ -203,19 +229,6 @@
       "profileUrl": "https://parlamentum.org/profile/cmv2x7jmv02l39k12feyxrrxl"
     },
     {
-      "id": "cmw7tirzd0az8zn3yh9sq3p3j",
-      "name": "Rogue",
-      "role": "SECRETARY",
-      "roleLabel": "Member of Parliament · NPPN",
-      "kind": "member",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmw7tirzd0az8zn3yh9sq3p3j?v=1794874673048",
-      "summary": "Sits for NPPN · National People's Party of Newfoundland.",
-      "description": "Rogue sits in the Commons for Dominion of Newfoundland with National People's Party of Newfoundland. They hold a seat among the Member of Parliament · NPPN.",
-      "party": "NPPN",
-      "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmw7tirzd0az8zn3yh9sq3p3j"
-    },
-    {
       "id": "cmwfqjik6007l3m0m5b419e8t",
       "name": "Romanical",
       "role": "SECRETARY",
@@ -240,19 +253,6 @@
       "party": "UNP",
       "region": null,
       "profileUrl": "https://parlamentum.org/profile/cmut6flmclccu95wceggfdbqs"
-    },
-    {
-      "id": "cmvue9cuf0il6hk9ib1kywla4",
-      "name": "Unbrokeable",
-      "role": "SECRETARY",
-      "roleLabel": "Member of Parliament · NPPN",
-      "kind": "member",
-      "avatarUrl": "https://parlamentum.org/api/uploads/avatar-cmvue9cuf0il6hk9ib1kywla4?v=1793578731297",
-      "summary": "Sits for NPPN · National People's Party of Newfoundland.",
-      "description": "Unbrokeable sits in the Commons for Dominion of Newfoundland with National People's Party of Newfoundland. They hold a seat among the Member of Parliament · NPPN.",
-      "party": "NPPN",
-      "region": null,
-      "profileUrl": "https://parlamentum.org/profile/cmvue9cuf0il6hk9ib1kywla4"
     },
     {
       "id": "cmurqov033y8495wc7oj0d3fv",

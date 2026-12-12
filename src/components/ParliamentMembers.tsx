@@ -15,6 +15,14 @@ function isPartyLeader(member: ParlamentumMember): boolean {
   );
 }
 
+function isGovernor(member: ParlamentumMember): boolean {
+  return (
+    member.kind === "governor" ||
+    member.role === "GOVERNOR" ||
+    /^governor\b/i.test(member.roleLabel || "")
+  );
+}
+
 /** Leaders first, then other members; alphabetical within each group. */
 function sortMembers(members: ParlamentumMember[]): ParlamentumMember[] {
   return [...members].sort((a, b) => {
@@ -63,6 +71,19 @@ export function ParliamentMembers({
     [feed],
   );
 
+  const { officers, governors } = useMemo(() => {
+    if (roster !== "government") {
+      return { officers: members, governors: [] as ParlamentumMember[] };
+    }
+    const gov: ParlamentumMember[] = [];
+    const rest: ParlamentumMember[] = [];
+    for (const m of members) {
+      if (isGovernor(m)) gov.push(m);
+      else rest.push(m);
+    }
+    return { officers: rest, governors: gov };
+  }, [members, roster]);
+
   const isGovernment = roster === "government";
 
   if (loading) {
@@ -84,38 +105,66 @@ export function ParliamentMembers({
   }
 
   return (
-    <section className="institution-block parliament-members">
-      <h2>{isGovernment ? "Government officers" : "Current members"}</h2>
-      <p>
-        {isGovernment ? (
-          <>
-            Prime Minister, cabinet, and governors of{" "}
-            <strong>{feed.stateName}</strong> from Parlamentum.
-          </>
+    <>
+      <section className="institution-block parliament-members">
+        <h2>{isGovernment ? "Government officers" : "Current members"}</h2>
+        <p>
+          {isGovernment ? (
+            <>
+              Prime Minister and cabinet of <strong>{feed.stateName}</strong>{" "}
+              from Parlamentum.
+            </>
+          ) : (
+            <>
+              Full Commons roster of <strong>{feed.stateName}</strong> from
+              Parlamentum
+              {feed.congressSeats
+                ? ` · ${feed.members.length} sitting of ${feed.congressSeats} seats`
+                : ""}
+              {feed.vacantSeats ? ` · ${feed.vacantSeats} vacant` : ""}.
+            </>
+          )}{" "}
+          Select a name for their portrait and fuller note.
+        </p>
+        {officers.length === 0 ? (
+          <p className="note">
+            {isGovernment
+              ? "No cabinet officers are listed yet."
+              : "No members are listed yet."}
+          </p>
         ) : (
-          <>
-            Full Commons roster of <strong>{feed.stateName}</strong> from
-            Parlamentum
-            {feed.congressSeats
-              ? ` · ${feed.members.length} sitting of ${feed.congressSeats} seats`
-              : ""}
-            {feed.vacantSeats ? ` · ${feed.vacantSeats} vacant` : ""}.
-          </>
-        )}{" "}
-        Select a name for their portrait and fuller note.
-      </p>
-      {members.length === 0 ? (
-        <p className="note">No members are listed yet.</p>
-      ) : (
-        <ul className="member-grid">
-          {members.map((member) => (
-            <li key={member.id}>
-              <MemberCard member={member} roster={roster} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+          <ul className="member-grid">
+            {officers.map((member) => (
+              <li key={member.id}>
+                <MemberCard member={member} roster={roster} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {isGovernment ? (
+        <section className="institution-block parliament-members">
+          <h2>Governors</h2>
+          <p>
+            Provincial governors under the Crown for{" "}
+            <strong>{feed.stateName}</strong>. Listed apart from the cabinet
+            above.
+          </p>
+          {governors.length === 0 ? (
+            <p className="note">No governors are listed yet.</p>
+          ) : (
+            <ul className="member-grid">
+              {governors.map((member) => (
+                <li key={member.id}>
+                  <MemberCard member={member} roster={roster} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+    </>
   );
 }
 

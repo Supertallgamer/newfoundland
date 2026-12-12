@@ -1,12 +1,14 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { isPublishedHost } from "./hostEnv.mjs";
 
 const COOKIE = "nfld_admin_session";
 /** Short-lived admin sessions — no multi-week cookies on a public host. */
 const MAX_AGE_MS = 1000 * 60 * 60 * 8; // 8 hours
-const LOGIN_WINDOW_MS = 30 * 60 * 1000; // 30 minutes
-const LOGIN_MAX_ATTEMPTS = 3;
+/** Softer than a hard lockout — staff mistype door codes often. */
+const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const LOGIN_MAX_ATTEMPTS = 12;
 const SYNC_COOLDOWN_MS = 60 * 1000;
 
 /** @type {Map<string, number>} username → last sync timestamp */
@@ -103,14 +105,6 @@ export async function loadAdminCredentials(root = process.cwd()) {
   };
 }
 
-function isProductionHost() {
-  return (
-    process.env.NODE_ENV === "production" ||
-    process.env.VERCEL === "1" ||
-    Boolean(process.env.CURSOR_APP_SLUG)
-  );
-}
-
 /**
  * Signing secret for admin cookies. Production requires ADMIN_SESSION_SECRET —
  * never fall back to a per-process random value on a multi-instance host.
@@ -119,7 +113,7 @@ function sessionSecret(_password) {
   const fromEnv = process.env.ADMIN_SESSION_SECRET?.trim();
   if (fromEnv) return fromEnv;
 
-  if (isProductionHost()) {
+  if (isPublishedHost()) {
     console.error(
       "[admin] ADMIN_SESSION_SECRET is required in production; refusing ephemeral fallback",
     );
@@ -220,8 +214,7 @@ export function parseCookies(header) {
 
 function cookieSecureFlag(requestLike) {
   // Always Secure on published / production hosts. Local HTTP may omit it.
-  if (process.env.VERCEL || process.env.CURSOR_APP_ID) return "; Secure";
-  if (process.env.NODE_ENV === "production") return "; Secure";
+  if (isPublishedHost()) return "; Secure";
   const headers = requestLike?.headers;
   const get = (name) => {
     if (!headers) return "";
@@ -500,16 +493,24 @@ export async function handleAdminApi(req, res, root) {
         error: "Admin session secret is not configured on this host.",
       });
     }
+    const cookies = [sessionCookieHeader(token, req), clearRl];
+    try {
+      const { openStaffCitizenSession } = await import("./staffCitizen.mjs");
+      const staff = await openStaffCitizenSession(matched.username, req);
+      if (staff?.cookie) cookies.push(staff.cookie);
+    } catch (err) {
+      console.error("[admin] citizen bridge failed", err);
+    }
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.appendHeader?.("Set-Cookie", sessionCookieHeader(token, req));
-    res.appendHeader?.("Set-Cookie", clearRl);
-    if (!res.appendHeader) {
-      res.setHeader("Set-Cookie", [sessionCookieHeader(token, req), clearRl]);
+    if (res.appendHeader) {
+      for (const cookie of cookies) res.appendHeader("Set-Cookie", cookie);
+    } else {
+      res.setHeader("Set-Cookie", cookies);
     }
     res.end(
       JSON.stringify({
@@ -521,10 +522,16 @@ export async function handleAdminApi(req, res, root) {
   }
 
   if (path === "/api/admin/logout" && req.method === "POST") {
+    const { clearCitizenCookieHeader } = await import("./citizenStore.mjs");
     return send(
       200,
       { ok: true },
-      { "Set-Cookie": clearSessionCookieHeader(req) },
+      {
+        "Set-Cookie": [
+          clearSessionCookieHeader(req),
+          clearCitizenCookieHeader(req),
+        ],
+      },
     );
   }
 

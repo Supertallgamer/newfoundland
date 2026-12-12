@@ -1,5 +1,5 @@
 /**
- * Web Request/Response API for the Cursor/Next published host.
+ * Web Request/Response API for the Next published host.
  * Local Node adapters (vite plugin / server.mjs) can wrap these too.
  */
 import { dirname, resolve } from "node:path";
@@ -19,6 +19,8 @@ import {
   sessionCookieHeader,
   verifySessionToken,
 } from "./adminSession.mjs";
+import { clearCitizenCookieHeader } from "./citizenStore.mjs";
+import { openStaffCitizenSession } from "./staffCitizen.mjs";
 import {
   handleMediaProxyWeb,
   maskRemoteMediaUrls,
@@ -35,6 +37,7 @@ import {
   parlamentumTokenProbe,
   writeParlamentumToken,
 } from "./parlamentumToken.mjs";
+import { handleCitizenWeb } from "./citizenApi.mjs";
 
 const APP_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -148,11 +151,22 @@ export async function handleAdminWeb(request, root = process.cwd()) {
         error: "Admin session secret is not configured on this host.",
       });
     }
+    let staffCookie = null;
+    try {
+      const staff = await openStaffCitizenSession(matched.username, request);
+      staffCookie = staff.cookie;
+    } catch (err) {
+      console.error("[admin] citizen bridge failed", err);
+    }
     return json(
       200,
       { ok: true, username: matched.username },
       {
-        "Set-Cookie": [sessionCookieHeader(token, request), clearRl],
+        "Set-Cookie": [
+          sessionCookieHeader(token, request),
+          clearRl,
+          ...(staffCookie ? [staffCookie] : []),
+        ].filter(Boolean),
       },
     );
   }
@@ -161,7 +175,12 @@ export async function handleAdminWeb(request, root = process.cwd()) {
     return json(
       200,
       { ok: true },
-      { "Set-Cookie": clearSessionCookieHeader(request) },
+      {
+        "Set-Cookie": [
+          clearSessionCookieHeader(request),
+          clearCitizenCookieHeader(request),
+        ],
+      },
     );
   }
 
@@ -235,6 +254,58 @@ export async function handleAdminWeb(request, root = process.cwd()) {
     }
   }
 
+  if (path === "/api/admin/citizens" && request.method === "GET") {
+    if (!credentials) {
+      return json(503, { error: "Admin is not configured on this host." });
+    }
+    const session = verifySessionToken(cookies[COOKIE], credentials.password);
+    if (!session) {
+      return json(401, { error: "Admin login required." });
+    }
+    try {
+      const { listCitizenApplications } = await import("./citizenStore.mjs");
+      const url = new URL(request.url);
+      const status = url.searchParams.get("status") || "pending";
+      const citizens = await listCitizenApplications(status);
+      return json(200, { citizens });
+    } catch (err) {
+      return json(400, {
+        error: err instanceof Error ? err.message : "Could not list applications",
+      });
+    }
+  }
+
+  const citizenStatusMatch = path.match(
+    /^\/api\/admin\/citizens\/([^/]+)\/status$/,
+  );
+  if (citizenStatusMatch && request.method === "POST") {
+    if (!credentials) {
+      return json(503, { error: "Admin is not configured on this host." });
+    }
+    const session = verifySessionToken(cookies[COOKIE], credentials.password);
+    if (!session) {
+      return json(401, { error: "Admin login required." });
+    }
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      body = {};
+    }
+    try {
+      const { setCitizenStatus } = await import("./citizenStore.mjs");
+      const citizen = await setCitizenStatus(
+        decodeURIComponent(citizenStatusMatch[1]),
+        body.status,
+      );
+      return json(200, { ok: true, citizen });
+    } catch (err) {
+      return json(400, {
+        error: err instanceof Error ? err.message : "Could not update status",
+      });
+    }
+  }
+
   return json(404, { error: "Not found" });
 }
 
@@ -249,9 +320,11 @@ export async function handleParlamentumWeb(request, root = process.cwd()) {
   }
 
   try {
-    // Public GETs only serve cache/disk — never trigger live Parlamentum syncs.
+    // Public GETs serve cache only. Live Parlamentum pulls run from admin sync
+    // (/api/admin/refresh) so visitors cannot exhaust upstream quota.
+    const { readToken } = await import("./parlamentumApi.mjs");
+    const token = await readToken(root);
     const liveOpts = { allowLive: false };
-    const token = null;
 
     if (path.startsWith("/api/parlamentum/members")) {
       const url = new URL(request.url);
@@ -317,14 +390,116 @@ export async function handleParlamentumWeb(request, root = process.cwd()) {
   }
 }
 
+/**
+ * Public metric stubs — some browsers/extensions probe these empire paths and
+ * otherwise leave red 404s in the visitor console ("Preserve log").
+ */
+async function handlePublicMetricsWeb(request, root = APP_ROOT) {
+  const path = pathOf(request);
+  const routes = new Set([
+    "/api/national-debt",
+    "/api/citizenship/stats",
+    "/api/active-population",
+  ]);
+  if (!routes.has(path)) return null;
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return json(405, { error: "Method not allowed" });
+  }
+
+  let citizenCount = 0;
+  let activePopulation = 0;
+  let registeredOnSite = 0;
+  try {
+    const { readToken } = await import("./parlamentumApi.mjs");
+    const token = await readToken(root);
+    const state = await loadStatePayload(root, token, { allowLive: false });
+    if (state) {
+      citizenCount = Number(state.citizenCount) || 0;
+      const regions = Array.isArray(state.regions) ? state.regions : [];
+      activePopulation = regions.reduce(
+        (sum, region) => sum + (Number(region?.residents) || 0),
+        0,
+      );
+      if (!activePopulation) activePopulation = citizenCount;
+    }
+  } catch {
+    /* keep zeros */
+  }
+  try {
+    const { sql } = await import("./db.mjs");
+    const rows = await sql(`select count(*)::int as n from citizens`);
+    registeredOnSite = Number(rows?.[0]?.n) || 0;
+  } catch {
+    /* table may not exist yet */
+  }
+
+  const asOf = new Date().toISOString();
+  if (path === "/api/national-debt") {
+    return json(200, {
+      source: "newfoundland-empire",
+      label: "National Debt",
+      currency: "NFL£",
+      debt: 0,
+      asOf,
+      note: "The Imperial Treasury has not published a consolidated debt figure on this site.",
+    });
+  }
+  if (path === "/api/citizenship/stats") {
+    return json(200, {
+      source: "newfoundland-empire",
+      label: "Citizenship",
+      citizens: citizenCount,
+      registeredOnSite,
+      asOf,
+    });
+  }
+  return json(200, {
+    source: "newfoundland-empire",
+    label: "Active Population",
+    population: activePopulation,
+    citizens: citizenCount,
+    asOf,
+  });
+}
+
+/**
+ * Legacy / alternate vote list paths some clients probe. Serve the real open
+ * votes payload so the console does not show 404 for these aliases.
+ */
+async function handleLegacyVoteAliasesWeb(request) {
+  const path = pathOf(request);
+  const aliases = new Set([
+    "/api/v1/votes",
+    "/api/v1/votes/active",
+    "/api/voting/questions",
+    "/api/questions",
+  ]);
+  if (!aliases.has(path)) return null;
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return json(405, { error: "Method not allowed" });
+  }
+  try {
+    const { listVotes, purgeSeedVotes } = await import("./citizenStore.mjs");
+    await purgeSeedVotes();
+    const votes = await listVotes();
+    return json(200, { votes, questions: votes });
+  } catch (err) {
+    console.error("[legacy-votes]", err);
+    return json(200, { votes: [], questions: [] });
+  }
+}
+
 export async function handleWebApi(request, root = process.cwd()) {
   const appRoot = root || APP_ROOT;
   // Ensure avatar/cover opaque keys exist before parallel /api/media loads.
   await warmOpaqueMediaFromDataRoot(appRoot);
   return (
     (await handleAdminWeb(request, appRoot)) ||
+    (await handleCitizenWeb(request)) ||
     (await handleMediaProxyWeb(request)) ||
     (await handleParlamentumWeb(request, appRoot)) ||
+    (await handlePublicMetricsWeb(request, appRoot)) ||
+    (await handleLegacyVoteAliasesWeb(request)) ||
     json(404, { error: "Not found" })
   );
 }

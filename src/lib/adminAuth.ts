@@ -8,6 +8,8 @@ export const ADMIN_AUTH_EVENT = "nfld-empire-admin-auth-changed";
 
 function notifyAuthChanged() {
   window.dispatchEvent(new Event(ADMIN_AUTH_EVENT));
+  // Admin login also opens a citizen session — refresh citizen chrome.
+  window.dispatchEvent(new Event("nfld-empire-citizen-auth-changed"));
 }
 
 export async function fetchAdminSession(): Promise<AdminSession> {
@@ -39,11 +41,17 @@ export async function loginAdmin(
     const data = (await res.json().catch(() => ({}))) as {
       error?: string;
       username?: string;
+      retryAfterSec?: number;
     };
     if (!res.ok) {
+      const wait = data.retryAfterSec;
+      const waitNote =
+        typeof wait === "number" && wait > 0
+          ? ` Try again in about ${Math.ceil(wait / 60)} minute(s).`
+          : "";
       return {
         ok: false,
-        error: data.error || "Wrong username or password.",
+        error: `${data.error || "Wrong username or password."}${waitNote}`,
       };
     }
     notifyAuthChanged();

@@ -720,8 +720,8 @@ export function createParlamentumApi(root) {
     }
 
     try {
-      // Public reads never trigger live Parlamentum syncs (token unused here).
-      const token = null;
+      const token = await readToken(root);
+      // Public GETs never hit Parlamentum live; admin refresh syncs the cache.
       const liveOpts = { allowLive: false };
 
       if (

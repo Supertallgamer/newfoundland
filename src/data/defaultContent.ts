@@ -56,7 +56,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     citizenship: {
       title: "Citizenship",
       blurb: "",
-      body: "Citizenship guidance for the Dominion. Details can be updated in Admin as the Empire's rules settle.",
+      body: "Apply for Dominion citizenship on this site. An administrator reviews each application; once approved, you may use the Imperial chat and cast ballots on public votes.",
     },
     contact: {
       title: "Contact",
@@ -69,9 +69,11 @@ export const DEFAULT_CONTENT: SiteContent = {
 export const ADMIN_PAGE_CHOICES: Array<{
   id: string;
   label: string;
-  kind: "home" | "page";
+  kind: "home" | "page" | "votes" | "citizens";
 }> = [
   { id: "home", label: "Home / Site settings", kind: "home" },
+  { id: "citizens", label: "Citizenship applications", kind: "citizens" },
+  { id: "votes", label: "Public votes", kind: "votes" },
   { id: "crown", label: "The Crown", kind: "page" },
   { id: "government", label: "The Royal Government", kind: "page" },
   { id: "household", label: "Peers and Orders of the Empire", kind: "page" },

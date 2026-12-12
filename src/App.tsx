@@ -8,7 +8,15 @@ import { InstitutionPage } from "./views/InstitutionPage";
 import { MemberDetailPage } from "./views/MemberDetailPage";
 import { NewsArticlePage } from "./views/NewsArticlePage";
 import { NewsIndexPage } from "./views/NewsIndexPage";
+import { ChatPage } from "./views/ChatPage";
+import { LoginPage } from "./views/LoginPage";
+import { ProclamationPage } from "./views/ProclamationPage";
+import { ChangelogPage } from "./views/ChangelogPage";
+import { CitizenshipPage } from "./views/CitizenshipPage";
+import { RegisterPage } from "./views/RegisterPage";
 import { SimplePage } from "./views/SimplePage";
+import { VoteDetailPage } from "./views/VoteDetailPage";
+import { VotesPage } from "./views/VotesPage";
 
 function AppRoutes() {
   const { content, applyContent } = useSiteContent();
@@ -20,6 +28,54 @@ function AppRoutes() {
         element={
           <SiteChrome content={content}>
             <HomePage content={content} />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/proclamation"
+        element={
+          <SiteChrome content={content}>
+            <ProclamationPage content={content} />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          <SiteChrome content={content}>
+            <RegisterPage />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/login"
+        element={
+          <SiteChrome content={content}>
+            <LoginPage />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/chat"
+        element={
+          <SiteChrome content={content}>
+            <ChatPage />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/votes"
+        element={
+          <SiteChrome content={content}>
+            <VotesPage />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/votes/:id"
+        element={
+          <SiteChrome content={content}>
+            <VoteDetailPage />
           </SiteChrome>
         }
       />
@@ -70,9 +126,12 @@ function AppRoutes() {
         path="/citizenship"
         element={
           <SiteChrome content={content}>
-            <SimplePage
+            <CitizenshipPage
               title={content.pages.citizenship?.title || "Citizenship"}
-              body={content.pages.citizenship?.body || ""}
+              body={
+                content.pages.citizenship?.body ||
+                "Apply for Dominion citizenship. An administrator reviews each application; approved citizens may vote on referenda and use the Imperial chat."
+              }
             />
           </SiteChrome>
         }
@@ -96,6 +155,14 @@ function AppRoutes() {
               title={content.pages.contact?.title || "Contact"}
               body={content.pages.contact?.body || ""}
             />
+          </SiteChrome>
+        }
+      />
+      <Route
+        path="/changelog"
+        element={
+          <SiteChrome content={content}>
+            <ChangelogPage />
           </SiteChrome>
         }
       />

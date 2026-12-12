@@ -1,6 +1,6 @@
 {
   "source": "parlamentum-politics",
-  "syncedAt": "2026-12-07T19:27:17.978736Z",
+  "syncedAt": "2026-12-09T16:13:55.338Z",
   "stateId": "cmvtaocwz9jbr9nz5x0msznat",
   "stateName": "Dominion of Newfoundland",
   "congressSeats": 20,
@@ -11,7 +11,7 @@
       "abbr": "UNP",
       "name": "Unionist Newfoundlander Party",
       "avatarUrl": "/api/uploads/party-cmvtarvn49ji89nz57fnr2lpg?v=1793264596997",
-      "seats": 7,
+      "seats": 10,
       "vacant": 0,
       "occupants": [
         {
@@ -39,6 +39,12 @@
           "role": "SECRETARY"
         },
         {
+          "id": "cmvzqtt740c5maesch8v8d5p4",
+          "name": "Goose2x",
+          "avatarUrl": "/api/uploads/avatar-cmvzqtt740c5maesch8v8d5p4?v=1794674212078",
+          "role": "SECRETARY"
+        },
+        {
           "id": "cmvv5d5l70y51evqsgh73kqn7",
           "name": "John_I",
           "avatarUrl": "/api/uploads/avatar-cmvv5d5l70y51evqsgh73kqn7?v=1794256495835",
@@ -55,27 +61,17 @@
           "name": "Romanical",
           "avatarUrl": "/api/uploads/avatar-cmwfqjik6007l3m0m5b419e8t?v=1794779503403",
           "role": "SECRETARY"
-        }
-      ]
-    },
-    {
-      "partyId": "cmvtxhhe5c3t1o28054p69cv8",
-      "abbr": "TPC",
-      "name": "The Party of Christ",
-      "avatarUrl": "/api/uploads/party-cmvtxhhe5c3t1o28054p69cv8?v=1793302780356",
-      "seats": 2,
-      "vacant": 0,
-      "occupants": [
-        {
-          "id": "cmw36yilu0rdhp9vfa7n3rhmg",
-          "name": "jeevacation",
-          "avatarUrl": null,
-          "role": "LEADER"
         },
         {
-          "id": "cmw22cq1g01mw6ah4waf9blwz",
-          "name": "Br0T4T0pr0",
+          "id": "cmx4278e20s90gsvjopzlqe8w",
+          "name": "Goose_egg",
           "avatarUrl": null,
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmws9bn7y08ilk5br31b5wq3t",
+          "name": "I_Will_Bring_Us_Glory",
+          "avatarUrl": "/api/uploads/avatar-cmws9bn7y08ilk5br31b5wq3t?v=1796679040693",
           "role": "SECRETARY"
         }
       ]
@@ -97,27 +93,11 @@
       ]
     },
     {
-      "partyId": "cmw7v8jam0i84129y5xv1hop3",
-      "abbr": "FLOP",
-      "name": "Federalist League of the People",
-      "avatarUrl": "/api/uploads/party-cmw7v8jam0i84129y5xv1hop3?v=1794144374698",
-      "seats": 1,
-      "vacant": 0,
-      "occupants": [
-        {
-          "id": "cmw2ywjos0yo1zllzkj1e1zwk",
-          "name": "CameronVII",
-          "avatarUrl": "/api/uploads/avatar-cmw2ywjos0yo1zllzkj1e1zwk?v=1793968351134",
-          "role": "LEADER"
-        }
-      ]
-    },
-    {
       "partyId": "cmw9oyhw5065kef8558ddpcf7",
       "abbr": "FTIP",
       "name": "Fair Trade Industrial Party",
       "avatarUrl": "/api/uploads/party-cmw9oyhw5065kef8558ddpcf7?v=1794254761049",
-      "seats": 3,
+      "seats": 4,
       "vacant": 0,
       "occupants": [
         {
@@ -137,40 +117,12 @@
           "name": "ElectroGypsy",
           "avatarUrl": null,
           "role": "SECRETARY"
-        }
-      ]
-    },
-    {
-      "partyId": "cmwb5rcto04i1dvwvf0y0t4iy",
-      "abbr": "NPPN",
-      "name": "National People's Party of Newfoundland",
-      "avatarUrl": "/api/uploads/party-cmwb5rcto04i1dvwvf0y0t4iy?v=1794343447519",
-      "seats": 4,
-      "vacant": 0,
-      "occupants": [
-        {
-          "id": "cmw62rc6r0yfw107ws81rfvxc",
-          "name": "Owaris",
-          "avatarUrl": "/api/uploads/avatar-cmw62rc6r0yfw107ws81rfvxc?v=1794345543274",
-          "role": "LEADER"
         },
         {
-          "id": "cmvue9cuf0il6hk9ib1kywla4",
-          "name": "Unbrokeable",
-          "avatarUrl": "/api/uploads/avatar-cmvue9cuf0il6hk9ib1kywla4?v=1793578731297",
+          "id": "cmvr65gd74ahsb4a4uiijlu5r",
+          "name": "Hotbar",
+          "avatarUrl": null,
           "role": "SECRETARY"
-        },
-        {
-          "id": "cmw7tirzd0az8zn3yh9sq3p3j",
-          "name": "Rogue",
-          "avatarUrl": "/api/uploads/avatar-cmw7tirzd0az8zn3yh9sq3p3j?v=1794874673048",
-          "role": "SECRETARY"
-        },
-        {
-          "id": "cmun7cnw40vrvymjndqgul4cu",
-          "name": "JohnNhoj",
-          "avatarUrl": "/api/uploads/avatar-cmun7cnw40vrvymjndqgul4cu?v=1795141697511",
-          "role": "MEMBER"
         }
       ]
     },
@@ -179,7 +131,7 @@
       "abbr": "TAIA",
       "name": "The Acadian Islander Alliance",
       "avatarUrl": "/api/uploads/party-cmwh2t6yl01sfziwmgpe6eatf?v=1794701291528",
-      "seats": 2,
+      "seats": 5,
       "vacant": 0,
       "occupants": [
         {
@@ -189,9 +141,27 @@
           "role": "LEADER"
         },
         {
+          "id": "cmv4lryx30gzplwnta2fu3yg7",
+          "name": "Edgar_Haven",
+          "avatarUrl": "/api/uploads/avatar-cmv4lryx30gzplwnta2fu3yg7?v=1795816558331",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmv2n8wzy00u163wj5t2icr9b",
+          "name": "JackaRoni",
+          "avatarUrl": null,
+          "role": "SECRETARY"
+        },
+        {
           "id": "cmv2n7h5s00ml8gj3y11gohvp",
           "name": "Pinny",
           "avatarUrl": "/api/uploads/avatar-cmv2n7h5s00ml8gj3y11gohvp?v=1793659876656",
+          "role": "SECRETARY"
+        },
+        {
+          "id": "cmvrkiixp64c213zeenvpp65c",
+          "name": "Bastion",
+          "avatarUrl": null,
           "role": "SECRETARY"
         }
       ]

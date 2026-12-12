@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import type { SiteContent } from "../data/defaultContent";
 import { NationalNews } from "../components/NationalNews";
 import { safeHttpUrl } from "../lib/safeUrl";
-import { handleSmoothAnchorClick } from "../lib/smoothScroll";
 import { ExternalImage } from "../components/ExternalImage";
 
 const FEATURES = [
@@ -96,13 +95,9 @@ export function HomePage({ content }: { content: SiteContent }) {
             >
               ENTER THE IMPERIAL DISCORD
             </a>
-            <a
-              className="btn btn-cream"
-              href="#proclamation"
-              onClick={handleSmoothAnchorClick}
-            >
+            <Link className="btn btn-cream" to="/proclamation">
               Read the Imperial Proclamation
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -182,11 +177,13 @@ export function HomePage({ content }: { content: SiteContent }) {
                 <span aria-hidden>♛</span>
               </p>
               <h2>{content.proclamationTitle}</h2>
-              <p className="proclamation-body">{content.proclamationBody}</p>
+              <p className="proclamation-body proclamation-body-teaser">
+                {content.proclamationBody}
+              </p>
               <div className="proclamation-footer">
-                <span className="proclamation-more">
+                <Link className="proclamation-more" to="/proclamation">
                   Read the Full Proclamation →
-                </span>
+                </Link>
                 <ExternalImage
                   className="proclamation-crest proclamation-seal"
                   src={

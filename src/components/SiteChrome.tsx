@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { SiteContent } from "../data/defaultContent";
+import { latestChangelogVersion } from "../data/changelog";
 import {
   ADMIN_AUTH_EVENT,
   fetchAdminSession,
 } from "../lib/adminAuth";
+import {
+  CITIZEN_AUTH_EVENT,
+  fetchCitizenSession,
+  logoutCitizen,
+  type Citizen,
+} from "../lib/citizenAuth";
+import {
+  detectDeviceLayout,
+  type DeviceLayout,
+} from "../lib/deviceLayout";
 import {
   handleSmoothAnchorClick,
   scrollToHash,
@@ -18,9 +29,12 @@ const NAV = [
   { href: "/government", label: "Government" },
   { href: "/parliament", label: "Parliament" },
   { href: "/news", label: "National News" },
+  { href: "/votes", label: "Votes" },
+  { href: "/chat", label: "Chat" },
   { href: "/#empire", label: "Empire" },
   { href: "/lawbook", label: "Lawbook" },
   { href: "/citizenship", label: "Citizenship" },
+  { href: "/changelog", label: "Changelog" },
 ];
 
 export function SiteChrome({
@@ -32,30 +46,47 @@ export function SiteChrome({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [citizen, setCitizen] = useState<Citizen | null>(null);
+  const [device, setDevice] = useState<DeviceLayout>("desktop");
   const location = useLocation();
   const countryUrl = safeHttpUrl(content.countryUrl);
   const wikiUrl = safeHttpUrl(content.wikiUrl);
   const youtubeUrl = safeHttpUrl(content.youtubeUrl);
   const discordUrl = safeHttpUrl(content.discordUrl);
   const crestUrl = safeHttpUrl(content.coatOfArmsUrl) || "/assets/coat-of-arms.png";
+  const changelogVersion = latestChangelogVersion();
+  const showAdmin = Boolean(isAdmin || citizen?.isStaff);
 
   useEffect(() => {
-    // Never probe /api/admin/session on public pages — that request should
-    // not appear in a visitor's network console.
-    if (!location.pathname.startsWith("/admin")) {
-      setIsAdmin(false);
-      return;
-    }
+    const apply = () => setDevice(detectDeviceLayout());
+    apply();
+    window.addEventListener("resize", apply);
+    return () => window.removeEventListener("resize", apply);
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     const refresh = () => {
-      fetchAdminSession().then((session) => {
-        if (!cancelled) setIsAdmin(Boolean(session.authenticated));
+      // Prefer citizen session staff flag so public pages do not need a
+      // dedicated admin probe. Still refresh admin state on /admin.
+      fetchCitizenSession().then((session) => {
+        if (cancelled) return;
+        const next = session.authenticated ? session.citizen || null : null;
+        setCitizen(next);
+        if (next?.isStaff) setIsAdmin(true);
       });
+      if (location.pathname.startsWith("/admin")) {
+        fetchAdminSession().then((session) => {
+          if (!cancelled) setIsAdmin(Boolean(session.authenticated));
+        });
+      }
     };
     refresh();
+    window.addEventListener(CITIZEN_AUTH_EVENT, refresh);
     window.addEventListener(ADMIN_AUTH_EVENT, refresh);
     return () => {
       cancelled = true;
+      window.removeEventListener(CITIZEN_AUTH_EVENT, refresh);
       window.removeEventListener(ADMIN_AUTH_EVENT, refresh);
     };
   }, [location.pathname]);
@@ -73,7 +104,6 @@ export function SiteChrome({
 
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
-    // Smooth-scroll to in-page targets (proclamation, empire, …).
     const frame = window.requestAnimationFrame(() => {
       scrollToHash(location.hash);
     });
@@ -81,7 +111,7 @@ export function SiteChrome({
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="site">
+    <div className="site" data-device={device}>
       <header className="topbar">
         <div className="topbar-inner">
           <Link to="/" className="brand">
@@ -112,6 +142,13 @@ export function SiteChrome({
             )}
           </nav>
           <div className="top-actions">
+            <Link
+              className="btn btn-cream top-actions-desktop changelog-btn"
+              to="/changelog"
+              title={`Changelog v${changelogVersion}`}
+            >
+              Changelog
+            </Link>
             {countryUrl ? (
               <a
                 className="btn btn-gold top-actions-desktop"
@@ -122,7 +159,20 @@ export function SiteChrome({
                 Parlamentum
               </a>
             ) : null}
-            {isAdmin ? (
+            {citizen ? (
+              <button
+                type="button"
+                className="btn btn-cream top-actions-desktop"
+                onClick={() => logoutCitizen()}
+              >
+                Sign&nbsp;out
+              </button>
+            ) : (
+              <Link className="btn btn-cream top-actions-desktop" to="/login">
+                Sign&nbsp;in
+              </Link>
+            )}
+            {showAdmin ? (
               <Link className="btn btn-gold top-actions-desktop" to="/admin">
                 Admin
               </Link>
@@ -173,7 +223,27 @@ export function SiteChrome({
                 Parlamentum
               </a>
             ) : null}
-            {isAdmin ? (
+            {citizen ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  void logoutCitizen();
+                }}
+              >
+                Sign out ({citizen.displayName})
+              </button>
+            ) : (
+              <>
+                <Link to="/login" onClick={() => setMenuOpen(false)}>
+                  Sign in
+                </Link>
+                <Link to="/register" onClick={() => setMenuOpen(false)}>
+                  Apply
+                </Link>
+              </>
+            )}
+            {showAdmin ? (
               <Link to="/admin" onClick={() => setMenuOpen(false)}>
                 Admin
               </Link>
@@ -182,6 +252,33 @@ export function SiteChrome({
         ) : null}
       </header>
       <main className="site-main">{children}</main>
+      {device === "phone" ? (
+        <nav className="phone-dock" aria-label="Phone shortcuts">
+          <Link to="/">Home</Link>
+          <Link to="/votes">Votes</Link>
+          <Link to="/chat">Chat</Link>
+          <Link to="/changelog">Updates</Link>
+          {showAdmin ? <Link to="/admin">Admin</Link> : null}
+          {citizen ? (
+            <button type="button" onClick={() => logoutCitizen()}>
+              Out
+            </button>
+          ) : (
+            <Link to="/login">In</Link>
+          )}
+        </nav>
+      ) : null}
+      {device === "tablet" ? (
+        <nav className="tablet-rail" aria-label="iPad shortcuts">
+          <Link to="/changelog" className="tablet-rail-changelog">
+            v{changelogVersion}
+          </Link>
+          <Link to="/citizenship">Citizenship</Link>
+          <Link to="/votes">Votes</Link>
+          <Link to="/chat">Chat</Link>
+          {showAdmin ? <Link to="/admin">Admin</Link> : null}
+        </nav>
+      ) : null}
       <div className="site-end">
         <div className="motto-rail" aria-hidden />
         <div className="motto-banner">{content.motto}</div>
@@ -195,13 +292,14 @@ export function SiteChrome({
               <div className="footer-links">
                 <Link to="/about">About the Empire</Link>
                 <Link to="/lawbook">Imperial Lawbook</Link>
+                <Link to="/changelog">Changelog</Link>
                 <Link to="/contact">Contact</Link>
                 {countryUrl ? (
                   <a href={countryUrl} target="_blank" rel="noreferrer">
                     Country page
                   </a>
                 ) : null}
-                {isAdmin ? <Link to="/admin">Admin</Link> : null}
+                {showAdmin ? <Link to="/admin">Admin</Link> : null}
               </div>
               <div className="socials">
                 {countryUrl ? (
