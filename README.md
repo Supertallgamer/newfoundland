@@ -29,7 +29,7 @@ Production: `npm run build && npm start` (Next.js serves the UI and `/api/*`).
   - Sessions stay signed in after closing the browser (180-day cookie)
 - **Staff:** admin login also opens citizenship; citizen login accepts admin door codes
   - Only staff see the **Admin** shortcut
-  - Chat tags: blue **Admin**, purple **Developer** (SuperTallGamer)
+  - Chat tags: blue **Admin**, purple **Developer** (Supertallgamer)
 - **Changelog:** `/changelog` — current release **v1.0.0**. New versions are cut when you say to update/publish the site
 - Phone dock and iPad/tablet rail layouts
 - Links: YouTube, Discord, wiki, Parlamentum country page (no X / Twitter)

@@ -1,6 +1,6 @@
 /**
  * Bridge admin staff ↔ citizenship.
- * SuperTallGamer is Developer; every other configured admin is Admin.
+ * Supertallgamer is Developer; every other configured admin is Admin.
  */
 import {
   loadAdminCredentials,

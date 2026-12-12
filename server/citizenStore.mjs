@@ -161,6 +161,8 @@ export async function ensureApprovedStaffCitizen(username) {
      where lower(username) = lower($1) limit 1`,
     [user],
   );
+  const preferredDisplay =
+    user === "supertallgamer" ? "Supertallgamer" : user;
   if (existing[0]) {
     if (existing[0].status !== "approved") {
       await sql(`update citizens set status = 'approved' where id = $1`, [
@@ -168,11 +170,20 @@ export async function ensureApprovedStaffCitizen(username) {
       ]);
       existing[0].status = "approved";
     }
+    if (
+      user === "supertallgamer" &&
+      existing[0].display_name !== preferredDisplay
+    ) {
+      await sql(`update citizens set display_name = $2 where id = $1`, [
+        existing[0].id,
+        preferredDisplay,
+      ]);
+      existing[0].display_name = preferredDisplay;
+    }
     return mapCitizen(existing[0]);
   }
   const citizenId = id("cit");
-  const display =
-    user === "supertallgamer" ? "SuperTallGamer" : user;
+  const display = preferredDisplay;
   // Random hash — staff sign in through admin credentials, not this password.
   await sql(
     `insert into citizens (id, username, password_hash, display_name, status, application_note)
@@ -481,6 +492,29 @@ export async function purgeSeedVotes() {
     `delete from votes
      where created_by in ('Crown Office', 'Colonial Office')`,
   );
+}
+
+export async function setVoteStatus(voteId, status) {
+  const next = String(status || "").toLowerCase();
+  if (!["open", "closed"].includes(next)) {
+    throw new Error("Status must be open or closed");
+  }
+  const rows = await sql(
+    `update votes set status = $2 where id = $1
+     returning id`,
+    [voteId, next],
+  );
+  if (!rows[0]) throw new Error("Vote not found");
+  return getVote(voteId);
+}
+
+export async function deleteVote(voteId) {
+  const rows = await sql(`select id from votes where id = $1 limit 1`, [voteId]);
+  if (!rows[0]) throw new Error("Vote not found");
+  await sql(`delete from vote_ballots where vote_id = $1`, [voteId]);
+  await sql(`delete from vote_options where vote_id = $1`, [voteId]);
+  await sql(`delete from votes where id = $1`, [voteId]);
+  return { ok: true, id: voteId };
 }
 
 // Silence unused import warning for createHash if tree-shaken oddly

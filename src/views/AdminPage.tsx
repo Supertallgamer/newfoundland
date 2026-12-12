@@ -34,6 +34,16 @@ export function AdminPage({
   const [voteOptionsText, setVoteOptionsText] = useState("Aye\nNay");
   const [voteBusy, setVoteBusy] = useState(false);
   const [voteMessage, setVoteMessage] = useState<string | null>(null);
+  const [managedVotes, setManagedVotes] = useState<
+    Array<{
+      id: string;
+      title: string;
+      status: string;
+      totalBallots: number;
+      createdBy: string;
+    }>
+  >([]);
+  const [votesLoading, setVotesLoading] = useState(false);
   const [applications, setApplications] = useState<
     Array<{
       id: string;
@@ -111,6 +121,12 @@ export function AdminPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- load when opening the panel
   }, [selectedPage, authed]);
 
+  useEffect(() => {
+    if (selectedPage !== "votes" || !authed) return;
+    void loadManagedVotes();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load when opening the panel
+  }, [selectedPage, authed]);
+
   /** Push edits to the live site immediately — no manual refresh needed. */
   function apply(next: SiteContent) {
     setDraft(next);
@@ -168,6 +184,24 @@ export function AdminPage({
     apply(draft);
   }
 
+  async function loadManagedVotes() {
+    setVotesLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/votes", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not load votes");
+      setManagedVotes(data.votes || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load votes");
+    } finally {
+      setVotesLoading(false);
+    }
+  }
+
   async function publishVote(e: FormEvent) {
     e.preventDefault();
     setVoteBusy(true);
@@ -201,10 +235,55 @@ export function AdminPage({
           ? `Published “${data.vote.title}” on Public votes.`
           : "Vote published.",
       );
+      await loadManagedVotes();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not publish vote");
     } finally {
       setVoteBusy(false);
+    }
+  }
+
+  async function setManagedVoteStatus(id: string, status: "open" | "closed") {
+    setError(null);
+    setVoteMessage(null);
+    try {
+      const res = await fetch(
+        `/api/votes/${encodeURIComponent(id)}/status`,
+        {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        },
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not update vote");
+      setVoteMessage(
+        status === "closed" ? "Vote closed." : "Vote reopened.",
+      );
+      await loadManagedVotes();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update vote");
+    }
+  }
+
+  async function removeManagedVote(id: string, title: string) {
+    if (!window.confirm(`Delete vote “${title}”? Ballots will be removed.`)) {
+      return;
+    }
+    setError(null);
+    setVoteMessage(null);
+    try {
+      const res = await fetch(`/api/votes/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        credentials: "same-origin",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not delete vote");
+      setVoteMessage("Vote deleted.");
+      await loadManagedVotes();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not delete vote");
     }
   }
 
@@ -447,11 +526,71 @@ export function AdminPage({
         </button>
         <h1>Public votes</h1>
         <p className="note">
-          Only staff can open a referendum. Citizens cast ballots on the{" "}
-          <Link to="/votes">Votes</Link> page after you publish.
+          Publish referenda, then close or delete them here. Citizens cast
+          ballots on the <Link to="/votes">Votes</Link> page.
         </p>
         {error ? <p className="error">{error}</p> : null}
         {voteMessage ? <p className="note">{voteMessage}</p> : null}
+
+        <h2>Manage existing votes</h2>
+        <div className="admin-actions">
+          <button
+            className="btn btn-cream"
+            type="button"
+            onClick={() => void loadManagedVotes()}
+          >
+            Refresh
+          </button>
+        </div>
+        {votesLoading ? <p className="note">Loading votes…</p> : null}
+        {!votesLoading && managedVotes.length === 0 ? (
+          <p className="note">No public votes yet.</p>
+        ) : null}
+        <ul className="vote-list">
+          {managedVotes.map((vote) => (
+            <li key={vote.id} className="vote-card">
+              <strong>{vote.title}</strong>
+              <p className="note">
+                {vote.status} · {vote.totalBallots} ballot
+                {vote.totalBallots === 1 ? "" : "s"} · opened by{" "}
+                {vote.createdBy}
+              </p>
+              <div className="admin-actions">
+                <Link className="btn btn-cream" to={`/votes/${vote.id}`}>
+                  Open
+                </Link>
+                {vote.status === "open" ? (
+                  <button
+                    className="btn btn-cream"
+                    type="button"
+                    onClick={() =>
+                      void setManagedVoteStatus(vote.id, "closed")
+                    }
+                  >
+                    Close
+                  </button>
+                ) : (
+                  <button
+                    className="btn btn-crimson"
+                    type="button"
+                    onClick={() => void setManagedVoteStatus(vote.id, "open")}
+                  >
+                    Reopen
+                  </button>
+                )}
+                <button
+                  className="btn btn-cream"
+                  type="button"
+                  onClick={() => void removeManagedVote(vote.id, vote.title)}
+                >
+                  Delete
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <h2>Publish a new vote</h2>
         <form className="citizen-form" onSubmit={publishVote}>
           <div className="field">
             <label htmlFor="admin-vote-title">Question title</label>

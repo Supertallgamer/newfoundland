@@ -12,6 +12,7 @@ import {
   citizenFromToken,
   clearCitizenCookieHeader,
   createVote,
+  deleteVote,
   getVote,
   listChatMessages,
   listVotes,
@@ -21,6 +22,7 @@ import {
   postChatMessage,
   purgeSeedVotes,
   registerCitizen,
+  setVoteStatus,
   touchCitizenSession,
 } from "./citizenStore.mjs";
 import {
@@ -114,10 +116,23 @@ async function readBody(request) {
 }
 
 async function requireCitizen(request) {
+  const resolved = await resolveCitizen(request);
+  if (!resolved.citizen) {
+    return { error: json(401, { error: "Sign in required." }) };
+  }
+  return resolved;
+}
+
+/** Citizen cookie, or admin bridge → approved staff citizen. */
+async function resolveCitizen(request) {
   const token = parseCitizenCookie(request.headers.get("cookie") || "");
-  let citizen = await citizenFromToken(token);
+  let citizen = token ? await citizenFromToken(token) : null;
   if (citizen) {
-    return { citizen: await withStaffFields(citizen), token };
+    return {
+      citizen: await withStaffFields(citizen),
+      token,
+      setCitizenCookie: null,
+    };
   }
   const adminSession = await readAdminSession(request);
   if (adminSession?.username) {
@@ -131,7 +146,7 @@ async function requireCitizen(request) {
       setCitizenCookie: staff.cookie,
     };
   }
-  return { error: json(401, { error: "Sign in required." }) };
+  return { citizen: null, token: "", setCitizenCookie: null };
 }
 
 async function requireAdmin(request) {
@@ -346,14 +361,16 @@ export async function handleCitizenWeb(request) {
 
     const voteMatch = path.match(/^\/api\/votes\/([^/]+)$/);
     if (voteMatch && request.method === "GET") {
-      const token = parseCitizenCookie(request.headers.get("cookie") || "");
-      const citizen = await citizenFromToken(token);
+      const resolved = await resolveCitizen(request);
       const vote = await getVote(
         decodeURIComponent(voteMatch[1]),
-        citizen?.id || null,
+        resolved.citizen?.id || null,
       );
       if (!vote) return json(404, { error: "Vote not found" });
-      return json(200, { vote });
+      const headers = resolved.setCitizenCookie
+        ? { "Set-Cookie": resolved.setCitizenCookie }
+        : {};
+      return json(200, { vote }, headers);
     }
 
     if (voteMatch && request.method === "POST") {
@@ -368,10 +385,44 @@ export async function handleCitizenWeb(request) {
           auth.citizen.id,
           String(body.optionId || ""),
         );
-        return json(200, { ok: true, vote });
+        const headers = auth.setCitizenCookie
+          ? { "Set-Cookie": auth.setCitizenCookie }
+          : {};
+        return json(200, { ok: true, vote }, headers);
       } catch (err) {
         return json(400, {
           error: err instanceof Error ? err.message : "Could not cast ballot",
+        });
+      }
+    }
+
+    const voteStatusMatch = path.match(/^\/api\/votes\/([^/]+)\/status$/);
+    if (voteStatusMatch && request.method === "POST") {
+      const auth = await requireAdmin(request);
+      if (auth.error) return auth.error;
+      const body = await readBody(request);
+      try {
+        const vote = await setVoteStatus(
+          decodeURIComponent(voteStatusMatch[1]),
+          body.status,
+        );
+        return json(200, { ok: true, vote });
+      } catch (err) {
+        return json(400, {
+          error: err instanceof Error ? err.message : "Could not update vote",
+        });
+      }
+    }
+
+    if (voteMatch && request.method === "DELETE") {
+      const auth = await requireAdmin(request);
+      if (auth.error) return auth.error;
+      try {
+        const result = await deleteVote(decodeURIComponent(voteMatch[1]));
+        return json(200, result);
+      } catch (err) {
+        return json(400, {
+          error: err instanceof Error ? err.message : "Could not delete vote",
         });
       }
     }

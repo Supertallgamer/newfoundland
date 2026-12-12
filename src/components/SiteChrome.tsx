@@ -24,16 +24,21 @@ import { safeHttpUrl } from "../lib/safeUrl";
 import { IconBuilding, IconDiscord, IconWiki, IconYt } from "./Heraldry";
 import { ExternalImage } from "./ExternalImage";
 
+/** Primary pages — Changelog lives only in the action buttons (no duplicate). */
 const NAV = [
-  { href: "/crown", label: "The Crown" },
+  { href: "/crown", label: "Crown" },
   { href: "/government", label: "Government" },
   { href: "/parliament", label: "Parliament" },
-  { href: "/news", label: "National News" },
-  { href: "/votes", label: "Votes" },
-  { href: "/chat", label: "Chat" },
+  { href: "/news", label: "News" },
   { href: "/#empire", label: "Empire" },
   { href: "/lawbook", label: "Lawbook" },
   { href: "/citizenship", label: "Citizenship" },
+  { href: "/votes", label: "Votes" },
+  { href: "/chat", label: "Chat" },
+];
+
+const MOBILE_NAV = [
+  ...NAV,
   { href: "/changelog", label: "Changelog" },
 ];
 
@@ -114,16 +119,67 @@ export function SiteChrome({
     <div className="site" data-device={device}>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to="/" className="brand">
-            <ExternalImage
-              src={crestUrl}
-              alt="Coat of arms"
-              width={44}
-              height={52}
-              loading="eager"
-            />
-            <div className="brand-title">{content.siteTitle}</div>
-          </Link>
+          <div className="topbar-row">
+            <Link to="/" className="brand">
+              <ExternalImage
+                src={crestUrl}
+                alt="Coat of arms"
+                width={44}
+                height={52}
+                loading="eager"
+              />
+              <div className="brand-title">{content.siteTitle}</div>
+            </Link>
+            <div className="top-actions">
+              <Link
+                className="btn btn-cream top-actions-desktop changelog-btn"
+                to="/changelog"
+                title={`Changelog v${changelogVersion}`}
+              >
+                v{changelogVersion}
+              </Link>
+              {countryUrl ? (
+                <a
+                  className="btn btn-gold top-actions-desktop"
+                  href={countryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Parlamentum
+                </a>
+              ) : null}
+              {citizen ? (
+                <button
+                  type="button"
+                  className="btn btn-cream top-actions-desktop"
+                  onClick={() => logoutCitizen()}
+                >
+                  Sign&nbsp;out
+                </button>
+              ) : (
+                <Link className="btn btn-cream top-actions-desktop" to="/login">
+                  Sign&nbsp;in
+                </Link>
+              )}
+              {showAdmin ? (
+                <Link className="btn btn-gold top-actions-desktop" to="/admin">
+                  Admin
+                </Link>
+              ) : null}
+              <button
+                type="button"
+                className="menu-toggle"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <span className="sr-only">
+                  {menuOpen ? "Close menu" : "Open menu"}
+                </span>
+                <span aria-hidden>{menuOpen ? "✕" : "☰"}</span>
+              </button>
+            </div>
+          </div>
           <nav className="nav nav-desktop" aria-label="Primary">
             {NAV.map((item) =>
               item.href.includes("#") ? (
@@ -141,57 +197,10 @@ export function SiteChrome({
               ),
             )}
           </nav>
-          <div className="top-actions">
-            <Link
-              className="btn btn-cream top-actions-desktop changelog-btn"
-              to="/changelog"
-              title={`Changelog v${changelogVersion}`}
-            >
-              Changelog
-            </Link>
-            {countryUrl ? (
-              <a
-                className="btn btn-gold top-actions-desktop"
-                href={countryUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Parlamentum
-              </a>
-            ) : null}
-            {citizen ? (
-              <button
-                type="button"
-                className="btn btn-cream top-actions-desktop"
-                onClick={() => logoutCitizen()}
-              >
-                Sign&nbsp;out
-              </button>
-            ) : (
-              <Link className="btn btn-cream top-actions-desktop" to="/login">
-                Sign&nbsp;in
-              </Link>
-            )}
-            {showAdmin ? (
-              <Link className="btn btn-gold top-actions-desktop" to="/admin">
-                Admin
-              </Link>
-            ) : null}
-            <button
-              type="button"
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
-              <span aria-hidden>{menuOpen ? "✕" : "☰"}</span>
-            </button>
-          </div>
         </div>
         {menuOpen ? (
           <nav id="mobile-nav" className="nav-mobile" aria-label="Mobile">
-            {NAV.map((item) =>
+            {MOBILE_NAV.map((item) =>
               item.href.includes("#") ? (
                 <a
                   key={item.href}

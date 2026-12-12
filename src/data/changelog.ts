@@ -35,7 +35,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "Phone and iPad layouts tuned for touch",
       "Changelog page tracking each published update",
       "Staff accounts: admins share citizenship access; Admin shortcut in the chrome",
-      "Chat staff tags — Admin (blue) and Developer (purple) for SuperTallGamer",
+      "Chat staff tags — Admin (blue) and Developer (purple) for Supertallgamer",
     ],
   },
 ];
